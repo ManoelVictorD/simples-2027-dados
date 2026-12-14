@@ -42,6 +42,14 @@ def test_data_js_gerado_com_payload():
     assert "das_mei" in dados and "calendario" in dados
 
 
+def test_favicon_declarado_e_presente():
+    # Sem favicon declarado o navegador pede /favicon.ico e o 404 suja o
+    # console (A39, auditoria 14/12). Ícone real, local, nas 3 páginas.
+    assert (RAIZ / "docs/favicon.svg").is_file()
+    for rel in ("docs/index.html", "docs/fontes.html", "docs/metodologia.html"):
+        assert '<link rel="icon" href="favicon.svg" type="image/svg+xml">' in _ler(rel)
+
+
 def test_security_txt_presente():
     txt = _ler("docs/.well-known/security.txt")
     assert "Contact:" in txt and "Expires:" in txt
