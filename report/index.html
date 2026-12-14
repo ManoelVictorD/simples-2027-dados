@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Simples 2027 em dados — relatório</title>
+<style>
+body{font-family:Helvetica,Arial,sans-serif;background:#f7f5ee;color:#1a1f1a;margin:0}
+header{background:#14532d;color:#fff;padding:2.5rem 1.25rem}
+header h1{margin:0;font-size:2.2rem} header h1 span{color:#f59e0b}
+main{max-width:64rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0}
+th{background:#14532d;color:#fff;text-align:left;padding:.5rem}
+td{border-bottom:1px solid #d8d2c0;padding:.45rem .5rem}
+.kpis{display:flex;gap:1rem;flex-wrap:wrap}
+.kpi{border:2px solid #14532d;padding:1rem;min-width:10rem;background:#fff}
+.kpi b{font-size:1.7rem;display:block}
+.aviso{border-left:6px solid #c2410c;background:#fff7ed;padding:1rem}
+</style>
+</head>
+<body>
+<header><h1>Simples <span>2027</span> em dados</h1>
+<p>DAS do MEI, calendário dez/2026–mar/2027 e acerto do regime de caixa,
+com fonte e data por número — foto de 2026-12-14.
+Valor sem confirmação oficial fica fora da vitrine ou sinalizado como
+cenário modelado.</p></header>
+<main>
+<section class="kpis">
+<div class="kpi"><b>R$ 87,05</b>
+DAS-MEI comércio e serviços em 2026</div>
+<div class="kpi"><b>+R$ 1,00</b>
+parcela fixa nova de CBS/IBS em 2027</div>
+<div class="kpi"><b>16</b>
+prazos e vigências no calendário</div>
+<div class="kpi"><b>R$ 12.672,00</b>
+reserva do exemplo publicado do acerto</div>
+</section>
+<h2>DAS do MEI por atividade (salário mínimo de 2026 como base)</h2>
+<p>A parcela do INSS é 5% do salário mínimo (12% para o caminhoneiro);
+o total de 2027 em diante muda com o salário mínimo oficial do ano.
+Linhas de 2033 são cenário modelado de transição, não valor oficial.</p>
+<table><thead><tr><th>Ano</th><th>Atividade</th><th>INSS</th><th>ICMS</th>
+<th>ISS</th><th>CBS</th><th>IBS</th><th>Total/mês</th><th>Status</th></tr>
+</thead><tbody><tr><td>2026</td><td>Caminhoneiro (teto ICMS+ISS)</td><td>R$ 194,52</td><td>R$ 1,00</td><td>R$ 5,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 200,52</strong></td><td>confirmado</td></tr><tr><td>2026</td><td>Comércio/indústria</td><td>R$ 81,05</td><td>R$ 1,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 82,05</strong></td><td>confirmado</td></tr><tr><td>2026</td><td>Comércio e serviços</td><td>R$ 81,05</td><td>R$ 1,00</td><td>R$ 5,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 87,05</strong></td><td>confirmado</td></tr><tr><td>2026</td><td>Serviços</td><td>R$ 81,05</td><td>R$ 0,00</td><td>R$ 5,00</td><td>R$ 0,00</td><td>R$ 0,00</td><td><strong>R$ 86,05</strong></td><td>confirmado</td></tr><tr><td>2027</td><td>Caminhoneiro (teto ICMS+ISS)</td><td>R$ 194,52</td><td>R$ 1,00</td><td>R$ 5,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 201,52</strong></td><td>confirmado</td></tr><tr><td>2027</td><td>Comércio/indústria</td><td>R$ 81,05</td><td>R$ 1,00</td><td>R$ 0,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 83,05</strong></td><td>confirmado</td></tr><tr><td>2027</td><td>Comércio e serviços</td><td>R$ 81,05</td><td>R$ 1,00</td><td>R$ 5,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 88,05</strong></td><td>confirmado</td></tr><tr><td>2027</td><td>Serviços</td><td>R$ 81,05</td><td>R$ 0,00</td><td>R$ 5,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 87,05</strong></td><td>confirmado</td></tr><tr><td>2028</td><td>Caminhoneiro (teto ICMS+ISS)</td><td>R$ 194,52</td><td>R$ 1,00</td><td>R$ 5,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 201,52</strong></td><td>confirmado</td></tr><tr><td>2028</td><td>Comércio/indústria</td><td>R$ 81,05</td><td>R$ 1,00</td><td>R$ 0,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 83,05</strong></td><td>confirmado</td></tr><tr><td>2028</td><td>Comércio e serviços</td><td>R$ 81,05</td><td>R$ 1,00</td><td>R$ 5,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 88,05</strong></td><td>confirmado</td></tr><tr><td>2028</td><td>Serviços</td><td>R$ 81,05</td><td>R$ 0,00</td><td>R$ 5,00</td><td>R$ 0,99</td><td>R$ 0,01</td><td><strong>R$ 87,05</strong></td><td>confirmado</td></tr><tr><td>2033</td><td>Caminhoneiro (teto ICMS+ISS)</td><td>R$ 194,52</td><td>R$ 0,00</td><td>R$ 0,00</td><td>R$ 0,99</td><td>R$ 6,01</td><td><strong>R$ 201,52</strong></td><td>modelado transicao</td></tr><tr><td>2033</td><td>Comércio/indústria</td><td>R$ 81,05</td><td>R$ 0,00</td><td>R$ 0,00</td><td>R$ 0,99</td><td>R$ 1,01</td><td><strong>R$ 83,05</strong></td><td>modelado transicao</td></tr><tr><td>2033</td><td>Comércio e serviços</td><td>R$ 81,05</td><td>R$ 0,00</td><td>R$ 0,00</td><td>R$ 0,99</td><td>R$ 6,01</td><td><strong>R$ 88,05</strong></td><td>modelado transicao</td></tr><tr><td>2033</td><td>Serviços</td><td>R$ 81,05</td><td>R$ 0,00</td><td>R$ 0,00</td><td>R$ 0,99</td><td>R$ 5,01</td><td><strong>R$ 87,05</strong></td><td>modelado transicao</td></tr></tbody></table>
+<h2>O acerto do regime de caixa (art. 144-C)</h2>
+<p>No exemplo publicado — R$ 50 mil recebidos em dezembro e R$ 120 mil
+a receber em 31/12, alíquota efetiva de 10,56% — o DAS de dezembro
+salta de R$ 5.280,00 para R$ 17.952,00,
+3,4x, com vencimento em 20/01/2027.
+Não é imposto novo: é antecipação — o recebimento em 2027 não entra de
+novo na receita. A simulação completa por faixa de recebível está em
+<code>data/processed/simulacao.csv</code>.</p>
+<h2>Calendário dez/2026–mar/2027</h2>
+<table><thead><tr><th>Data</th><th>Evento</th><th>Quem</th><th>Tipo</th>
+</tr></thead><tbody><tr><td>2026-12-07</td><td>NFS-e nacional: Releases 1 a 3 da NT-009 em produção (leiaute IBS/CBS)</td><td>ME/EPP e MEI emissores</td><td>vigencia</td></tr><tr><td>2026-12-20</td><td>Último dia para cancelar a opção pelo Simples ou pelo regime regular de IBS/CBS para 2027</td><td>ME/EPP que optaram em 2026</td><td>prazo</td></tr><tr><td>2026-12-20</td><td>Informar receita bruta e folha de dez/2025 a nov/2026 no módulo Receitas Anteriores à Opção do PGDAS-D</td><td>Quem entra no Simples em 01/01/2027 vindo de fora</td><td>prazo</td></tr><tr><td>2026-12-24</td><td>NFS-e nacional: Release 4 da NT-009 (campos do Simples Nacional) em produção</td><td>ME/EPP e MEI emissores</td><td>vigencia</td></tr><tr><td>2026-12-31</td><td>Fechamento do regime de caixa: valores não recebidos entram na base de dezembro de 2026</td><td>ME/EPP no regime de caixa em 2026</td><td>prazo</td></tr><tr><td>2026-12-31</td><td>Último dia sem rejeição da NFS-e sem grupo IBS/CBS; a falta já é desconformidade</td><td>Emissores de NFS-e nacional</td><td>prazo</td></tr><tr><td>2027-01-01</td><td>CBS passa a ser cobrada e PIS/Cofins são extintos; IBS de teste a 0,1%</td><td>Todas as empresas</td><td>vigencia</td></tr><tr><td>2027-01-01</td><td>Fim do regime de caixa: receita conta no faturamento (emissão do documento fiscal)</td><td>ME/EPP do Simples</td><td>vigencia</td></tr><tr><td>2027-01-01</td><td>Teto do MEI sobe para R$ 110 mil e DAS ganha parcela fixa de CBS/IBS</td><td>MEI</td><td>vigencia</td></tr><tr><td>2027-01-20</td><td>Vencimento do DAS de dezembro de 2026, com o acerto do regime de caixa</td><td>ME/EPP do Simples</td><td>vencimento</td></tr><tr><td>2027-01-20</td><td>Informar receita bruta e folha de dezembro de 2026 no PGDAS-D</td><td>Quem entra no Simples em 01/01/2027 vindo de fora</td><td>prazo</td></tr><tr><td>2027-01-29</td><td>Último dia da opção pelo SIMEI para 2027 (entrar ou voltar ao MEI)</td><td>Quem quer ser MEI em 2027</td><td>prazo</td></tr><tr><td>2027-02-20</td><td>Vencimento do DAS-MEI de janeiro de 2027, primeiro com CBS/IBS fixos e INSS do novo salário mínimo</td><td>MEI</td><td>vencimento</td></tr><tr><td>2027-03-01</td><td>Abre a janela de opção ou renúncia ao regime regular de IBS/CBS (efeitos no 2º semestre)</td><td>ME/EPP do Simples</td><td>prazo</td></tr><tr><td>2027-03-31</td><td>Fecha a janela de opção ou renúncia ao regime regular de IBS/CBS</td><td>ME/EPP do Simples</td><td>prazo</td></tr><tr><td>2027-03-31</td><td>Informações anuais de 2026 no PGDAS-D (antiga DEFIS)</td><td>ME/EPP do Simples em 2026</td><td>prazo</td></tr></tbody></table>
+<div class="aviso"><h3>Leitura honesta</h3>
+<p>O salário mínimo de 2027 não estava oficializado na coleta, e os
+valores fixos do MEI de 2029 a 2033 ainda não foram publicados: os
+totais desses anos são fórmula e cenário, nunca fato. A simulação do
+acerto usa alíquota efetiva informada; a apuração real depende da
+RBT12, do anexo e do fator r. Confirme com a sua contabilidade antes
+de decidir.</p></div>
+<h2>Fontes</h2><ul><li><a href="https://taxpratico.com.br/detalhes-artigo/resolucao-cgsn-no-196-de-16-de-novembro-de-2026">Resolução CGSN nº 196, de 16 de novembro de 2026 (DOU 24/11/2026) — art. 144-C, fim do regime de caixa e novas tabelas</a> — Comitê Gestor do Simples Nacional (texto reproduzido), publicado em 2026-11-24, acessado em 2026-12-14</li><li><a href="https://pbacontabilidade.com.br/regime-de-caixa-no-simples-nacional/">Regime de caixa no Simples Nacional: o que fazer com o que falta receber em 31/12/2026</a> — PBA Contabilidade (análise da Resolução CGSN 196/2026), publicado em 2026-12-02, acessado em 2026-12-14</li><li><a href="https://www.pactualcontabilidade.com.br/2026/09/04/o-que-a-reforma-tributaria-muda-para-o-mei-entenda-as-mudancas-em-2026-e-2027/">O que a Reforma Tributária muda para o MEI — valores fixos de IBS/CBS em 2027 e 2028 (CBS R$ 0,994 e IBS R$ 0,006)</a> — Pactual Contabilidade (análise da LC 214/2025 e da Resolução CGSN 190/2026), publicado em 2026-09-04, acessado em 2026-12-14</li><li><a href="https://www.totvs.com/blog/fiscal-clientes/simples-nacional-e-adaptado-a-reforma-tributaria-resolucoes-cgsn-no-190-a-193-trazem-novas-regras/">Simples Nacional é adaptado à Reforma Tributária — Resoluções CGSN nº 190 a 193 e tabelas 2027–2033</a> — TOTVS (análise da Resolução CGSN 190/2026), publicado em 2026-08-10, acessado em 2026-12-14</li><li><a href="https://simtax.com.br/simples-nacional-2027-novos-prazos/">Simples Nacional 2027: novos prazos da Resolução CGSN nº 194/2026 (DOU 28/09/2026)</a> — SimTax (análise da Resolução CGSN 194/2026), publicado em 2026-09-28, acessado em 2026-12-14</li><li><a href="https://www.cora.com.br/blog/fechamento-do-ano-para-pequenas-empresas/">Fechamento do ano para pequenas empresas: guia e checklist de prazos (conferidos em 25/11/2026)</a> — Cora (guia de prazos do Simples e do MEI), publicado em 2026-11-25, acessado em 2026-12-14</li><li><a href="https://blog.ton.com.br/qual-e-o-valor-do-salario-minimo/">Salário mínimo 2026: R$ 1.621,00 (Decreto nº 12.797/2025) e DAS do MEI de R$ 82,05 a R$ 87,05</a> — Blog Ton (valores do Portal do Simples Nacional), publicado em 2026-11-11, acessado em 2026-12-14</li><li><a href="https://empreendams.com/das-do-mei-2027-sobe-para-r-87/">DAS do MEI 2027 sobe para R$ 87,15 de INSS com salário mínimo projetado de R$ 1.743 (sem oficialização)</a> — Empreenda MS (cálculo do Estadão Conteúdo de 11/12/2026), publicado em 2026-12-13, acessado em 2026-12-14</li><li><a href="https://bonettiassociados.com.br/2026/11/23/mei-nanoempreendedor-e-simples-nacional-o-que-muda-em2027/">MEI, nanoempreendedor e Simples Nacional: o que muda em 2027 (LC nº 238/2026, teto de R$ 110 mil)</a> — Bonetti &amp; Associados (análise da LC 238/2026), publicado em 2026-11-23, acessado em 2026-12-14</li><li><a href="https://nfe.io/docs/legislacao/nt-009-nfse-nacional/">NT-009 da NFS-e nacional — ajustes de IBS/CBS, produção em 07/12/2026 e Release 4 (Simples) em 24/12/2026</a> — NFE.io (documentação da NT SE/CGNFS-e 009), publicado em 2026-12-04, acessado em 2026-12-14</li><li><a href="https://solidy.consulting/insights/contabilidade-e-fiscal/receitas-anteriores-opcao-pgdas-d-simples-2027/">Simples 2027: receita e folha no PGDAS-D até 20/12/2026 (art. 144-D)</a> — Solidy Consulting (roteiro da Receita Federal de 01–02/12/2026), publicado em 2026-12-06, acessado em 2026-12-14</li><li><a href="https://usefran.com.br/blog/cronograma-da-reforma-tributaria-de-2026-a-2033-explicado">Cronograma da reforma tributária de 2026 a 2033 — ICMS/ISS em 9/10, 8/10, 7/10 e 6/10 de 2029 a 2032</a> — UseFran (cronograma da LC 214/2025), publicado em 2026-11-21, acessado em 2026-12-14</li></ul>
+<p>Dataset v1.0.0 · gerado em
+2026-12-14 · reproduzível com
+<code>python scripts/build_dataset.py</code>.</p>
+</main>
+</body>
+</html>

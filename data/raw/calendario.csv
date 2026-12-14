@@ -1,0 +1,17 @@
+data,evento,quem,tipo,fonte_id,obs
+2026-12-07,NFS-e nacional: Releases 1 a 3 da NT-009 em produção (leiaute IBS/CBS),ME/EPP e MEI emissores,vigencia,nfse-nt009,Endpoints novos; leiaute 1.01 segue em transição
+2026-12-20,Último dia para cancelar a opção pelo Simples ou pelo regime regular de IBS/CBS para 2027,ME/EPP que optaram em 2026,prazo,cgsn-194-prazos,"Cancelamento irretratável; 20/12 é domingo, sem prorrogação prevista"
+2026-12-20,Informar receita bruta e folha de dez/2025 a nov/2026 no módulo Receitas Anteriores à Opção do PGDAS-D,Quem entra no Simples em 01/01/2027 vindo de fora,prazo,receitas-anteriores,Art. 144-D da Resolução CGSN 140/2018
+2026-12-24,NFS-e nacional: Release 4 da NT-009 (campos do Simples Nacional) em produção,ME/EPP e MEI emissores,vigencia,nfse-nt009,"Cronograma inicial do comitê, pode mudar por release note"
+2026-12-31,Fechamento do regime de caixa: valores não recebidos entram na base de dezembro de 2026,ME/EPP no regime de caixa em 2026,prazo,cgsn-196-2026,"Art. 144-C, inclusive parcelas não vencidas"
+2026-12-31,Último dia sem rejeição da NFS-e sem grupo IBS/CBS; a falta já é desconformidade,Emissores de NFS-e nacional,prazo,nfse-nt009,Adequação dos sistemas até 01/01/2027
+2027-01-01,"CBS passa a ser cobrada e PIS/Cofins são extintos; IBS de teste a 0,1%",Todas as empresas,vigencia,transicao-ibs,"No Simples, CBS e IBS entram no DAS salvo opção pelo regime regular"
+2027-01-01,Fim do regime de caixa: receita conta no faturamento (emissão do documento fiscal),ME/EPP do Simples,vigencia,cgsn-196-2026,Novas tabelas dos Anexos I a V com partilha IBS/CBS
+2027-01-01,Teto do MEI sobe para R$ 110 mil e DAS ganha parcela fixa de CBS/IBS,MEI,vigencia,lc-238-mei,Teto de R$ 140 mil a partir de 2028 (LC 238/2026)
+2027-01-20,"Vencimento do DAS de dezembro de 2026, com o acerto do regime de caixa",ME/EPP do Simples,vencimento,cgsn-196-analise,Sem parcelamento específico do acerto
+2027-01-20,Informar receita bruta e folha de dezembro de 2026 no PGDAS-D,Quem entra no Simples em 01/01/2027 vindo de fora,prazo,receitas-anteriores,Complemento do módulo de receitas anteriores
+2027-01-29,Último dia da opção pelo SIMEI para 2027 (entrar ou voltar ao MEI),Quem quer ser MEI em 2027,prazo,fechamento-2026,"Prazo próprio do MEI, fora da antecipação de 2026"
+2027-02-20,"Vencimento do DAS-MEI de janeiro de 2027, primeiro com CBS/IBS fixos e INSS do novo salário mínimo",MEI,vencimento,sm-2027-projecao,Valor final depende do salário mínimo oficial de 2027
+2027-03-01,Abre a janela de opção ou renúncia ao regime regular de IBS/CBS (efeitos no 2º semestre),ME/EPP do Simples,prazo,cgsn-194-prazos,Janela semestral da Resolução CGSN 190/2026
+2027-03-31,Fecha a janela de opção ou renúncia ao regime regular de IBS/CBS,ME/EPP do Simples,prazo,cgsn-194-prazos,Cancelamento da renúncia até 31/05/2027
+2027-03-31,Informações anuais de 2026 no PGDAS-D (antiga DEFIS),ME/EPP do Simples em 2026,prazo,fechamento-2026,DEFIS de 2026 pelo módulo PGDAS-D 2018 (art. 144-F)

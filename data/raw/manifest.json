@@ -1,0 +1,12 @@
+{
+  "dataset": "simples-2027-dados",
+  "versao": "1.0.0",
+  "gerado_em": "2026-12-14",
+  "descricao": "DAS do MEI 2026–2033 por atividade (parcelas fixas confirmadas até 2028 e cenário modelado de transição), calendário de prazos dez/2026–mar/2027 e simulação do acerto do regime de caixa (art. 144-C).",
+  "regras": [
+    "valor sem confirmação oficial fica em a_verificar.csv ou sinalizado como modelado, nunca como fato",
+    "toda linha confirmada carrega fonte_id presente em fontes.csv, com data de publicação e de acesso",
+    "a parcela do INSS é fórmula (percentual do salário mínimo), não valor congelado",
+    "campo vazio significa não confirmado na fonte — nunca zero inventado"
+  ]
+}

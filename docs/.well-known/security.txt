@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/simples-2027-dados/security/advisories/new
+Expires: 2027-12-14T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/simples-2027-dados/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/simples-2027-dados/blob/main/SECURITY.md

@@ -1,0 +1,52 @@
+# Monitoramento de uptime (baseline A28 — gratuito, sem serviço externo).
+# Check horário no GitHub Actions: site responde 200, HTML referencia os
+# assets e a CSP via meta não contém frame-ancestors (A39). Falha abre
+# issue de alerta (uma só). Sem `uses:` — nada a fixar por SHA (A17);
+# consta no actions.lock com lista vazia.
+name: Monitoramento (uptime)
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Site publicado responde 200
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 https://manoelvictord.github.io/simples-2027-dados/)
+          echo "Pages: HTTP $code"
+          test "$code" = "200"
+
+      - name: HTML referencia assets e CSP
+        run: |
+          html=$(curl -s --max-time 15 https://manoelvictord.github.io/simples-2027-dados/)
+          echo "$html" | grep -q 'app.js' || { echo "app.js não referenciado"; exit 1; }
+          echo "$html" | grep -q 'styles.css' || { echo "styles.css não referenciado"; exit 1; }
+          echo "$html" | grep -q 'Content-Security-Policy' || { echo "CSP via meta ausente"; exit 1; }
+          csp=$(echo "$html" | tr '\n' ' ' | grep -o 'http-equiv="Content-Security-Policy"[^>]*' || true)
+          if echo "$csp" | grep -q 'frame-ancestors'; then
+            echo "frame-ancestors na meta CSP viola A39 (console silencioso)"
+            exit 1
+          fi
+          echo "HTML OK: assets + CSP, sem frame-ancestors na meta"
+
+      - name: Abrir issue de alerta (se ainda não houver uma aberta)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Monitoramento: simples-2027-dados fora do ar"
+          abertas=$(gh issue list --repo "$GITHUB_REPOSITORY" --search "$titulo in:title state:open" --json number --jq 'length')
+          if [ "$abertas" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "O monitoramento horário falhou em $(date -u +%Y-%m-%dT%H:%M:%SZ). Ver o run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Checar GitHub Pages e o workflow Deploy Pages. Fechar quando o site voltar."
+          else
+            echo "Já existe issue aberta de alerta — sem duplicar."
+          fi

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Metodologia — Simples 2027 em dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">Simples 2027 em dados</p>
+<h1>Metodologia</h1>
+<p class="meta"><a href="index.html">voltar ao painel</a></p>
+</div></header>
+<main class="wrap">
+
+<h2>Coleta</h2>
+<p>Pesquisa em 14/12/2026 nas normas da virada: Resoluções CGSN
+190/2026 (tabelas e valores fixos do MEI), 194/2026 (prazos de opção e
+cancelamento) e 196/2026 (art. 144-C, acerto do regime de caixa), LC
+238/2026 (teto do MEI) e NT-009 da NFS-e nacional. Cada linha do
+dataset carrega <code>fonte_id</code> presente em
+<code>data/raw/fontes.csv</code>, com data de publicação e de acesso.
+Valor sem confirmação oficial não entra como fato: fica em
+<code>data/raw/a_verificar.csv</code> ou sinalizado como cenário
+modelado.</p>
+
+<h2>DAS do MEI</h2>
+<p>DAS = INSS (5% do salário mínimo; 12% para o caminhoneiro) + parcelas
+fixas de ICMS (R$ 1,00), ISS (R$ 5,00) e, em 2027 e 2028, CBS de
+R$ 0,994 e IBS de R$ 0,006. A parcela do INSS é fórmula, não valor
+congelado: o salário mínimo de 2027 não estava oficializado na coleta.
+De 2029 a 2033, sem valores oficiais publicados, o dataset traz o
+cenário modelado de transição: ICMS/ISS na fração constitucional do
+ano (9/10, 8/10, 7/10, 6/10 e zero) com a diferença migrando ao IBS e
+o total fixo constante — hipótese declarada, não previsão.</p>
+
+<h2>Acerto do regime de caixa</h2>
+<p>Simulação com alíquota efetiva informada sobre a base de dezembro
+com e sem os valores não recebidos em 31/12/2026 (art. 144-C). Grade de
+36 cenários: recebido fixo de R$ 50 mil, a receber de R$ 0 a R$ 200 mil
+e alíquotas de 4%, 6%, 10,56% (a do exemplo publicado) e 16%. É
+estimativa de reserva, não apuração: a alíquota real depende da RBT12,
+do anexo e do fator r, e o acerto pode mudar a faixa.</p>
+
+<h2>Reprodução</h2>
+<p><code>python scripts/build_dataset.py</code> valida os CSVs, refaz as
+agregações em DuckDB e Polars (divergência quebra o build), gera
+<code>data/processed/metricas.json</code>, <code>simulacao.csv</code> e
+o banco DuckDB explorável. O CI reconstrói do zero e compara com o
+<code>metricas.json</code> commitado.</p>
+
+<h2>Limites</h2>
+<ul>
+<li>Foto de 14/12/2026: salário mínimo de 2027 e parcelas do MEI de
+2029–2033 ainda sem valor oficial.</li>
+<li>Partilha detalhada dos Anexos I a V não transcrita nesta versão.</li>
+<li>Caminhoneiro exibido no teto (ICMS+ISS); o valor real depende da
+atividade de transporte.</li>
+<li>Calendário limitado a dez/2026–mar/2027; a DASN-SIMEI vence em
+31/05/2027 e fica registrada em <code>a_verificar.csv</code>.</li>
+</ul>
+</main></body>
+</html>

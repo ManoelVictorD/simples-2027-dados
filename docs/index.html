@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Simples 2027 em dados: DAS do MEI 2026–2033 por atividade, calendário de prazos dez/2026–mar/2027 e simulação do acerto do regime de caixa, com fonte e data por número.">
+<title>Simples 2027 em dados</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Análise de dados · Simples Nacional · MEI</p>
+    <h1>Simples <span>2027</span> em dados</h1>
+    <p class="sub">Em 01/01/2027 o DAS do MEI ganha CBS e IBS, o regime de
+    caixa acaba e dezembro concentra os prazos que decidem o ano. Aqui os
+    números estão juntos, com fonte e data — e o que ainda não tem valor
+    oficial fica fora da vitrine, sinalizado.</p>
+    <p class="meta"><span id="versao">dataset</span> · <span id="gerado"></span> ·
+    <a href="https://github.com/ManoelVictorD/simples-2027-dados">código e dados no GitHub</a> ·
+    <a href="metodologia.html">metodologia</a> · <a href="fontes.html">fontes</a></p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="kpis" aria-label="Indicadores principais">
+    <div class="kpi"><div class="n" id="kpi-das2026">—</div><div class="l">DAS-MEI comércio e serviços em 2026</div></div>
+    <div class="kpi"><div class="n" id="kpi-acrescimo">—</div><div class="l">parcela fixa nova de CBS/IBS em 2027</div></div>
+    <div class="kpi"><div class="n" id="kpi-eventos">—</div><div class="l">prazos e vigências dez/2026–mar/2027</div></div>
+    <div class="kpi"><div class="n" id="kpi-reserva">—</div><div class="l">reserva do exemplo publicado do acerto</div></div>
+  </section>
+
+  <section>
+    <h2>DAS do MEI 2026–2033, por atividade</h2>
+    <p>A parcela do INSS é 5% do salário mínimo (12% para o caminhoneiro);
+    o resto é valor fixo. Em 2027 e 2028 entram CBS de R$ 0,994 e IBS de
+    R$ 0,006. De 2029 a 2033 os valores oficiais ainda não foram
+    publicados: as barras tracejadas são o cenário modelado de transição
+    (ICMS/ISS caindo na fração constitucional, diferença migrando ao IBS).</p>
+    <div id="grafico-das" class="grafico"></div>
+    <div class="controles">
+      <label for="salario-minimo">Salário mínimo (R$):</label>
+      <input id="salario-minimo" type="number" min="0" step="1" value="1621">
+      <label for="ano-das">Ano:</label>
+      <select id="ano-das"></select>
+    </div>
+    <p class="nota">O salário mínimo de 2027 não estava oficializado na
+    coleta (14/12/2026): ajuste o campo para simular. O padrão é o valor
+    oficial de 2026, R$ 1.621,00.</p>
+    <table id="tabela-das">
+      <thead><tr><th>Atividade</th><th>INSS</th><th>ICMS</th><th>ISS</th>
+      <th>CBS</th><th>IBS</th><th>Total/mês</th><th>Total/ano</th>
+      <th>Status</th></tr></thead><tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>O acerto do regime de caixa (art. 144-C)</h2>
+    <p>Quem estava no regime de caixa em 2026 soma à base de dezembro tudo
+    que vendeu ou prestou e não recebeu em 31/12 — inclusive parcela que
+    só vence em 2027. O DAS vence em 20/01/2027. Não é imposto novo: é
+    antecipação, e o recebimento em 2027 não entra de novo na receita.</p>
+    <div class="controles">
+      <label for="recebido">Recebido em dezembro (R$):</label>
+      <input id="recebido" type="number" min="0" step="1000" value="50000">
+      <label for="a-receber">A receber em 31/12 (R$):</label>
+      <input id="a-receber" type="number" min="0" step="1000" value="120000">
+      <label for="aliquota">Alíquota efetiva (%):</label>
+      <input id="aliquota" type="number" min="0" max="99" step="0.01" value="10.56">
+    </div>
+    <div id="resultado-acerto" class="resultado"></div>
+    <div id="grafico-acerto" class="grafico"></div>
+    <p class="nota">Gráfico: diferença de reserva por valor a receber, nas
+    quatro alíquotas do dataset (recebido de dezembro fixo em R$ 50 mil).
+    A alíquota real depende da RBT12, do anexo e do fator r — confirme
+    com a sua contabilidade.</p>
+  </section>
+
+  <section>
+    <h2>Calendário dez/2026–mar/2027</h2>
+    <div class="controles">
+      <label for="filtro-tipo">Tipo:</label>
+      <select id="filtro-tipo">
+        <option value="">todos</option>
+        <option value="prazo">prazo</option>
+        <option value="vigencia">vigência</option>
+        <option value="vencimento">vencimento</option>
+      </select>
+    </div>
+    <table id="tabela-calendario">
+      <thead><tr><th>Data</th><th>Evento</th><th>Quem</th><th>Tipo</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Fora da vitrine (sem confirmação oficial)</h2>
+    <p>Estes itens não têm valor ou data oficial localizada até 14/12/2026.
+    Não estimamos: eles entram quando a norma sair.</p>
+    <table id="tabela-averificar">
+      <thead><tr><th>Item</th><th>Status</th><th>Motivo</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <div class="aviso">
+    <h3>Leitura honesta</h3>
+    <p>O acerto de dezembro pesa no caixa, não no imposto total: quem
+    vendeu a prazo paga em janeiro o que pagaria ao longo de 2027.
+    O risco é liquidez — reservar a diferença em dezembro é a decisão.
+    E o DAS do MEI sobe em 2027 por dois motivos somados: o reajuste do
+    salário mínimo (a parcela maior) e o R$ 1,00 fixo de CBS/IBS.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Dados de normas públicas com fonte e data por número. Não é
+  orientação fiscal: confirme prazos e valores no Portal do Simples
+  Nacional e com a sua contabilidade antes de decidir.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
