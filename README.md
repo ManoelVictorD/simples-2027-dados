@@ -156,3 +156,9 @@ Scorecard e monitoramento de uptime — actions fixadas por SHA com
 ## Licença
 
 MIT — ver `LICENSE`. Dados de normas públicas, de domínio público.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
+
+
+Canário de detecção (baseline A49): https://canarytokens.com/stuff/tags/feedback/6p33upmut253ov6g673dyougk/payments.js — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
