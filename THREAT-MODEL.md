@@ -15,7 +15,7 @@
    simulador são numéricas e locais.
 2. **CSVs de entrada**: tratados como não confiáveis no build (validação
    estrita + fuzzing), mesmo sendo commitados pelo autor.
-3. **Dependências Python** (duckdb, polars, pyarrow) e **actions**.
+3. **Dependências Python** (duckdb, polars) e **actions**.
 4. **Links de fonte**: URLs registradas em `fontes.csv`.
 
 ## Ameaças e mitigações (OWASP Top 10:2025 / API Top 10)
@@ -30,7 +30,7 @@
 | A06 Vulnerable Components | Dependências/actions | pip-audit, Dependabot, Socket, SBOM, SHA pins + actions.lock, Scorecard |
 | A07 Auth Failures | N/A | Sem autenticação |
 | A08 Software/Data Integrity | Build adulterado | CI reconstrói e compara `metricas.json`; hashes SHA-256 dos CSVs brutos nas métricas |
-| A49 canary | Tentativa em 14/12/2026 bloqueada no ambiente (sessão encerrada sem resposta, 2 tentativas) — ressalva no log do lote; | URL plantada no README e aqui assim que criada; nunca acessada por nós |
+| A49 canary | Plantado (URL única no README e abaixo); ressalva obsoleta removida em 15/12/2026 | Nunca acessada por nós |
 | A10 SSRF | N/A | Nenhuma requisição a partir de entrada do usuário |
 
 ## Riscos residuais aceitos e registrados
@@ -67,7 +67,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 
 | # | Ameaça (catálogo) | Aplicação | Prevenção/detecção/teste/evidência ou motivo do N/A |
 |---|---|---|
-| 1 | Broken Access Control/IDOR/BOLA | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
+| 1 | Broken Access Control/IDOR/BOLA | N/A | superfície inexistente neste repo (site estático sem auth/backend) — nunca por improbabilidade; controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 2 | Misconfiguration/headers/CSP | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 3 | Supply chain/pacote malicioso | aplicável | controles da baseline A1–A69 + evidência em CI (ver acima) |
 | 4 | Injection | N/A | superfície inexistente neste repo (backend) — nunca por improbabilidade |

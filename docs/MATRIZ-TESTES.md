@@ -33,7 +33,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Compatibilidade | evidência | matriz de versões no CI |
 | Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Offline/PWA | evidência | service worker/manifest testados |
+| Offline/PWA | GAP | GAP nomeado 15/12/2026: declaração anterior sem artefato/teste localizável — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; GAP não é conformidade |
 | Migração/dados | N/A | sem banco de dados persistente |
 | Backup/restore | N/A | sem dados persistentes do usuário para restaurar |
 | Caos/resiliência | evidência | timeout/retry/fail-closed testados (A10/A22) |
@@ -47,4 +47,4 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Conformidade LGPD | evidência | THREAT-MODEL + minimização (B7/catálogo linha 29) |
 | Firmware/HIL | N/A | sem firmware/hardware |
 
-GAPs abertos nesta data: E2E/UI, Acessibilidade, Visual/regressão, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, i18n.
+GAPs abertos nesta data (revisado 15/12/2026): E2E/UI, Acessibilidade, Visual/regressão, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, Offline/PWA, i18n.
