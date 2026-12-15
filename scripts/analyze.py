@@ -10,7 +10,20 @@ RAIZ = Path(__file__).resolve().parents[1]
 m = json.loads((RAIZ / "data/processed/metricas.json").read_text("utf-8"))
 sim = pl.DataFrame(m["simulacoes"])
 con = duckdb.connect(":memory:")
-con.register("sim", sim.to_arrow())
+# Sem pyarrow (to_arrow exigia a dependência removida em 15/12):
+# INSERT parametrizado só com as colunas consultadas.
+con.execute(
+    "CREATE TABLE sim (aliquota_efetiva_pct DOUBLE, "
+    "a_receber_31_12 DOUBLE, diferenca_reserva DOUBLE)"
+)
+con.executemany(
+    "INSERT INTO sim VALUES (?, ?, ?)",
+    [
+        (s["aliquota_efetiva_pct"], s["a_receber_31_12"],
+         s["diferenca_reserva"])
+        for s in m["simulacoes"]
+    ],
+)
 top = con.execute(
     "SELECT aliquota_efetiva_pct, a_receber_31_12, diferenca_reserva "
     "FROM sim ORDER BY diferenca_reserva DESC LIMIT 3").fetchall()

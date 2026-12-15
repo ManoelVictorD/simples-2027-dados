@@ -77,7 +77,17 @@ def _cross_check_duckdb_polars(das: list[dict],
     df = pl.DataFrame(das)
     fixos_polars = df.filter(pl.col("ano") == 2027)["fixos_consumo"].sum()
     con = duckdb.connect(":memory:")
-    con.register("das", df.to_arrow())
+    # Sem pyarrow: to_arrow() exigia a dependência removida (15/12).
+    # As linhas entram no DuckDB por INSERT parametrizado, só com as
+    # colunas agregadas; o cross-check DuckDB x Polars é o mesmo.
+    con.execute(
+        "CREATE TABLE das (ano INTEGER, fixos_consumo DOUBLE, "
+        "status_valor VARCHAR)"
+    )
+    con.executemany(
+        "INSERT INTO das VALUES (?, ?, ?)",
+        [(d["ano"], d["fixos_consumo"], d["status_valor"]) for d in das],
+    )
     fixos_duck, n_confirmado, n_modelado = con.execute(
         "SELECT (SELECT sum(fixos_consumo) FROM das WHERE ano = 2027), "
         "(SELECT count(*) FROM das WHERE status_valor = 'confirmado'), "
@@ -87,7 +97,11 @@ def _cross_check_duckdb_polars(das: list[dict],
         raise RuntimeError("DuckDB e Polars divergem nos fixos de 2027")
 
     sim = pl.DataFrame(simulacoes)
-    con.register("sim", sim.to_arrow())
+    con.execute("CREATE TABLE sim (diferenca_reserva DOUBLE)")
+    con.executemany(
+        "INSERT INTO sim VALUES (?)",
+        [(s["diferenca_reserva"],) for s in simulacoes],
+    )
     maior_diferenca_duck = con.execute(
         "SELECT max(diferenca_reserva) FROM sim").fetchall()[0][0]
     if abs(sim["diferenca_reserva"].max() - maior_diferenca_duck) > 1e-9:
