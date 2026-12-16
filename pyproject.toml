@@ -29,3 +29,15 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src/simples_2027_dados"]
+
+[tool.coverage.report]
+fail_under = 52
+show_missing = true
+
+[tool.mutmut]
+source_paths = ["src/simples_2027_dados/finance.py"]
+pytest_add_cli_args_test_selection = ["tests/test_finance.py"]
+

@@ -13,8 +13,8 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Contrato/API | N/A | sem API pública nem servidor MCP |
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Acessibilidade | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Visual/regressão | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Acessibilidade | evidência | axe-core 4.14.1 + jsdom 27.4.0 no job `axe-elevacao` do CI (`node scripts/axe-check.mjs`, 0 critical/serious) + a11y estática em tests/test_elevacao.py |
+| Visual/regressão | evidência | snapshot estrutural versionado (tests/snapshot_estrutura.json) conferido em tests/test_elevacao.py; screenshot de navegador segue GAP registrado abaixo |
 | Performance | evidência | orçamento/benchmark medido |
 | Carga | N/A | sem servidor sob carga de terceiros (estático/local) |
 | Estresse | N/A | sem servidor sob carga de terceiros (estático/local) |
@@ -27,9 +27,9 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Secret scan | evidência | Gitleaks + TruffleHog bloqueantes (A1/A42/A51) |
 | Fuzz | evidência | fuzz de parsers/entradas no CI (A46) |
 | Pentest | N/A | sem login/dados/pagamento — ASVS L1; cético A54 por auditoria cobre a superfície |
-| Mutação | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Mutação | evidência | mutmut 3.10.0 em src/simples_2027_dados/finance.py (workflow mutacao.yml semanal + manual, `mutmut run`) |
 | Property-based | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
-| Snapshot | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
+| Snapshot | evidência | snapshot estrutural da página versionado e conferido na suíte (tests/snapshot_estrutura.json) |
 | Compatibilidade | evidência | matriz de versões no CI |
 | Dispositivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
 | Responsivo | GAP | aplicável sem evidência automatizada — dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte (regra 23) |
@@ -48,3 +48,16 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data (revisado 15/12/2026): E2E/UI, Acessibilidade, Visual/regressão, Mutação, Property-based, Snapshot, Dispositivo, Responsivo, Offline/PWA, i18n.
+
+
+## Elevação onda 1 — 16/12/2026
+
+- Coverage: coverage.py 7.18.0 no CI (`coverage run -m pytest -q && coverage report`),
+  medido 55% em src/simples_2027_dados, threshold ratchet 52% em
+  pyproject `[tool.coverage.report] fail_under` (margem de ambiente; meta ≥90 em subida).
+- Frescor: `gerado_em` em data/processed/metricas.json com validade de 180 dias
+  conferida em tests/test_elevacao.py — CI falha quando vence.
+- innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
+  prova executável de payload no job axe; guarda estática na suíte.
+- Restante honesto: screenshot visual de navegador, pentest, dispositivo,
+  responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.
