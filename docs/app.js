@@ -45,7 +45,7 @@ function graficoDas() {
   var linhas = D.das_mei.filter(function (d) {
     return d.atividade === "comercio_servicos";
   });
-  var largura = 920, altura = 300, base = 250, topo = 30;
+  var largura = 920, altura = 334, base = 284, topo = 64;
   var maximo = Math.max.apply(null, linhas.map(function (d) {
     return d.fixos_consumo;
   }).concat([1]));

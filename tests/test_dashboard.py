@@ -54,3 +54,18 @@ def test_security_txt_presente():
     txt = _ler("docs/.well-known/security.txt")
     assert "Contact:" in txt and "Expires:" in txt
     assert re.search(r"simples-2027-dados", txt)
+
+
+def test_grafico_legenda_fora_da_area_de_dados():
+    # Regressao 16/12/2026 (AUD-02): legenda em y=18 colidia com o rotulo
+    # da barra mais alta em y=topo-8=22. A reserva do topo precisa deixar
+    # o rotulo mais alto abaixo da legenda, com folga.
+    js = _ler("docs/app.js")
+    topo = int(re.search(r"topo = (\d+)", js).group(1))
+    legenda_y = int(re.search(r'<text x="50" y="(\d+)"', js).group(1))
+    assert topo - 8 > legenda_y + 20, "rotulo da barra invade a faixa da legenda"
+
+
+def test_mobile_sem_rolagem_horizontal_de_tabela():
+    css = _ler("docs/styles.css")
+    assert "overflow-x: auto" in css and "max-width: 720px" in css
