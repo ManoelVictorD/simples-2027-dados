@@ -2,9 +2,6 @@
 passar nem derrubar o processo com exceção inesperada."""
 import random
 import string
-from pathlib import Path
-
-import pytest
 
 from simples_2027_dados.validate import ErroValidacao, ler_csv
 

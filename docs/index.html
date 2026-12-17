@@ -24,6 +24,7 @@
   </div>
 </header>
 <main class="wrap">
+<div id="estado-carregando" class="estado-carregando" role="status" aria-busy="true">Carregando dados…</div>
   <section class="kpis" aria-label="Indicadores principais">
     <div class="kpi"><div class="n" id="kpi-das2026">—</div><div class="l">DAS-MEI comércio e serviços em 2026</div></div>
     <div class="kpi"><div class="n" id="kpi-acrescimo">—</div><div class="l">parcela fixa nova de CBS/IBS em 2027</div></div>
@@ -48,7 +49,7 @@
     <p class="nota">O salário mínimo de 2027 não estava oficializado na
     coleta (14/12/2026): ajuste o campo para simular. O padrão é o valor
     oficial de 2026, R$ 1.621,00.</p>
-    <table id="tabela-das">
+    <table id="tabela-das" tabindex="0" aria-label="Tabela do DAS-MEI por atividade (rolável)">
       <thead><tr><th>Atividade</th><th>INSS</th><th>ICMS</th><th>ISS</th>
       <th>CBS</th><th>IBS</th><th>Total/mês</th><th>Total/ano</th>
       <th>Status</th></tr></thead><tbody></tbody>
@@ -88,7 +89,7 @@
         <option value="vencimento">vencimento</option>
       </select>
     </div>
-    <table id="tabela-calendario">
+    <table id="tabela-calendario" tabindex="0" aria-label="Tabela do calendário de prazos (rolável)">
       <thead><tr><th>Data</th><th>Evento</th><th>Quem</th><th>Tipo</th></tr></thead>
       <tbody></tbody>
     </table>
@@ -98,7 +99,7 @@
     <h2>Fora da vitrine (sem confirmação oficial)</h2>
     <p>Estes itens não têm valor ou data oficial localizada até 14/12/2026.
     Não estimamos: eles entram quando a norma sair.</p>
-    <table id="tabela-averificar">
+    <table id="tabela-averificar" tabindex="0" aria-label="Tabela de itens a verificar (rolável)">
       <thead><tr><th>Item</th><th>Status</th><th>Motivo</th></tr></thead>
       <tbody></tbody>
     </table>

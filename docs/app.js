@@ -85,6 +85,11 @@ A.anos_cobertos.forEach(function (ano) {
 });
 function renderDas() {
   var sm = Number(el("salario-minimo").value) || 0;
+  if (sm < 0) {
+    el("tabela-das").querySelector("tbody").innerHTML =
+      '<tr><td colspan="9" class="estado-erro" role="alert">Salário mínimo inválido: informe um valor maior ou igual a zero para recalcular o DAS.</td></tr>';
+    return;
+  }
   var ano = Number(anoSel.value);
   var linhas = D.das_mei.filter(function (d) { return d.ano === ano; })
     .map(function (d) {
@@ -109,6 +114,11 @@ function renderAcerto() {
   var recebido = Number(el("recebido").value) || 0;
   var aReceber = Number(el("a-receber").value) || 0;
   var aliq = (Number(el("aliquota").value) || 0) / 100;
+  if (recebido < 0 || aReceber < 0 || aliq < 0 || aliq > 1) {
+    el("resultado-acerto").innerHTML =
+      '<span class="estado-erro" role="alert">Valores inválidos: recebido e a receber não podem ser negativos e a alíquota fica entre 0% e 100%.</span>';
+    return;
+  }
   var sem = recebido * aliq;
   var com = (recebido + aReceber) * aliq;
   var diferenca = com - sem;
@@ -167,8 +177,14 @@ el("grafico-acerto").innerHTML = graficoAcerto();
 /* Calendário com filtro por tipo */
 function renderCalendario() {
   var tipo = el("filtro-tipo").value;
+  var linhas = D.calendario.filter(function (c) { return !tipo || c.tipo === tipo; });
+  if (!linhas.length) {
+    el("tabela-calendario").querySelector("tbody").innerHTML =
+      '<tr><td colspan="4" class="estado-vazio">Nenhum prazo deste tipo no calendário — troque o filtro para ver os demais.</td></tr>';
+    return;
+  }
   el("tabela-calendario").querySelector("tbody").innerHTML =
-    D.calendario.filter(function (c) { return !tipo || c.tipo === tipo; })
+    linhas
       .map(function (c) {
         return "<tr><td>" + esc(dataBr(c.data)) + "</td><td>" +
           esc(c.evento) + "</td><td>" + esc(c.quem) + "</td><td>" +
@@ -185,3 +201,9 @@ el("tabela-averificar").querySelector("tbody").innerHTML =
       esc(l.status.replace(/_/g, " ")) + "</td><td>" + esc(l.motivo) +
       "</td></tr>";
   }).join("");
+
+/* Estados (A95): carregando sai após montar a página. */
+(function estadosUi() {
+  var carregando = el("estado-carregando");
+  if (carregando) { carregando.remove(); }
+})();

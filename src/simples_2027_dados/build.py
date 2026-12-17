@@ -152,9 +152,12 @@ def build(gerado_em: str = "2026-12-14") -> dict:
     con = duckdb.connect(str(db_path))
     for nome in ("das_mei_parcelas", "calendario", "fontes", "a_verificar",
                  "simulacao_cenarios"):
+        # Nome de tabela só da tupla fixa; caminho escapado como literal
+        # SQL (aspa simples duplicada) — nunca interpolação crua.
+        caminho_sql = str(RAW / (nome + ".csv")).replace("'", "''")
         con.execute(
-            f"CREATE TABLE {nome} AS SELECT * FROM "
-            f"read_csv_auto('{RAW / (nome + '.csv')}', header=true)")
+            f"CREATE TABLE {nome} AS SELECT * FROM "  # noqa: S608 — tupla fixa + caminho escapado
+            f"read_csv_auto('{caminho_sql}', header=true)")
     con.close()
 
     with open(PROCESSED / "simulacao.csv", "w", newline="",

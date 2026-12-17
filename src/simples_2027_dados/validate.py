@@ -44,7 +44,7 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
             raise ErroValidacao(f"{caminho.name}: linhas demais")
         if None in linha:  # colunas a mais que o cabeçalho (restkey)
             raise ErroValidacao(f"{caminho.name}:{i}: colunas excedentes")
-        for chave, valor in linha.items():
+        for _chave, valor in linha.items():
             if not isinstance(valor, str) or len(valor) > MAX_CAMPO:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
             # Neutraliza injeção de fórmula em planilha.
@@ -181,7 +181,7 @@ COLUNAS = {
 
 
 def validar_tudo(raw: Path) -> dict:
-    dados = {nome: ler_csv(raw / nome, cols)
+    dados: dict = {nome: ler_csv(raw / nome, cols)
              for nome, cols in COLUNAS.items()}
     fontes = validar_fontes(dados["fontes.csv"])
     validar_parcelas(dados["das_mei_parcelas.csv"], fontes)

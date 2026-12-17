@@ -2,10 +2,14 @@ from pathlib import Path
 
 import pytest
 
-from simples_2027_dados.validate import (ErroValidacao, ler_csv,
-                                         validar_calendario,
-                                         validar_fontes, validar_parcelas,
-                                         validar_tudo)
+from simples_2027_dados.validate import (
+    ErroValidacao,
+    ler_csv,
+    validar_calendario,
+    validar_fontes,
+    validar_parcelas,
+    validar_tudo,
+)
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 
@@ -26,17 +30,17 @@ def test_fonte_http_rejeitada():
 
 def test_parcela_2029_confirmada_rejeitada():
     dados = validar_tudo(RAW)
-    linhas = [dict(l) for l in dados["das_mei_parcelas.csv"]]
-    for l in linhas:
-        if l["ano"] == "2029":
-            l["status_valor"] = "confirmado"
+    linhas = [dict(linha) for linha in dados["das_mei_parcelas.csv"]]
+    for linha in linhas:
+        if linha["ano"] == "2029":
+            linha["status_valor"] = "confirmado"
     with pytest.raises(ErroValidacao):
         validar_parcelas(linhas, dados["fontes_dict"])
 
 
 def test_parcela_fonte_desconhecida_rejeitada():
     dados = validar_tudo(RAW)
-    linhas = [dict(l) for l in dados["das_mei_parcelas.csv"]]
+    linhas = [dict(linha) for linha in dados["das_mei_parcelas.csv"]]
     linhas[0]["fonte_id"] = "fonte-inexistente"
     with pytest.raises(ErroValidacao):
         validar_parcelas(linhas, dados["fontes_dict"])
@@ -44,7 +48,7 @@ def test_parcela_fonte_desconhecida_rejeitada():
 
 def test_calendario_fora_da_janela_rejeitado():
     dados = validar_tudo(RAW)
-    linhas = [dict(l) for l in dados["calendario.csv"]]
+    linhas = [dict(linha) for linha in dados["calendario.csv"]]
     linhas[0]["data"] = "2027-05-31"
     with pytest.raises(ErroValidacao):
         validar_calendario(linhas, dados["fontes_dict"])

@@ -59,3 +59,11 @@ a { color: var(--verde-claro); }
 /* Fechamento AUD-03 (16/12/2026): tabela rolável também no tablet —
    overflow horizontal de 28px medido em 768px (media query só cobria ≤720px). */
 @media (max-width: 900px) { table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+/* Estados de interface (A95): carregando/vazio/erro */
+.estado-carregando{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;margin:0 0 1rem;border:1px dashed currentColor;border-radius:8px;font-size:.95rem}
+.estado-carregando::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:currentColor;opacity:.55;animation:estado-pulso 1.1s ease-in-out infinite}
+@keyframes estado-pulso{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.estado-carregando::before{animation:none}}
+.estado-erro{padding:.9rem 1rem;margin:0 0 1rem;border:1px solid #b91c1c;border-radius:8px;color:#7f1d1d;background:#fef2f2}
+.estado-vazio{padding:.9rem 1rem;text-align:center;opacity:.85}

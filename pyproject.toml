@@ -41,3 +41,30 @@ show_missing = true
 source_paths = ["src/simples_2027_dados/finance.py"]
 pytest_add_cli_args_test_selection = ["tests/test_finance.py"]
 
+
+# Código limpo (A107, 17/12/2026): lint + type reais no CI.
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S"]
+ignore = ["S101", "S110"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+
+[[tool.mypy.overrides]]
+module = ["duckdb", "polars"]
+ignore_missing_imports = true
+
+[tool.ruff.lint.per-file-ignores]
+# Fuzz determinístico com seed fixa: random não é uso criptográfico.
+"tests/test_fuzz.py" = ["S311"]
+# Células do notebook gerado são strings longas de conteúdo, não código.
+"scripts/make_notebook.py" = ["E501"]
+# Template HTML do relatório: linhas longas são markup/CSP, não código.
+"src/*/report.py" = ["E501"]
+"scripts/render_dashboard.py" = ["E501"]
+"scripts/analyze.py" = ["E501"]
