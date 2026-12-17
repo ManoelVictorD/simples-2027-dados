@@ -2,6 +2,7 @@
  "ids": [
   "versao",
   "gerado",
+  "estado-carregando",
   "kpi-das2026",
   "kpi-acrescimo",
   "kpi-eventos",
