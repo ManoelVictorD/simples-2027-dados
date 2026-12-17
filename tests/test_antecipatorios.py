@@ -1,4 +1,5 @@
 """Testes antecipatórios (A109): metamórfico + combinatorial."""
+
 from simples_2027_dados.finance import das_mei, reserva_mensal
 
 
