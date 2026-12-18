@@ -162,3 +162,11 @@ Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-
 
 
 Canário de detecção (baseline A49): https://canarytokens.com/stuff/tags/feedback/6p33upmut253ov6g673dyougk/payments.js — URL única deste repositório; se acessada, dispara alerta ao mantenedor. Nunca acessar para testar.
+
+## Como usar
+
+```bash
+python3 -m pip install -r requirements.txt  # quando houver
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.

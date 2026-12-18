@@ -218,7 +218,7 @@ try {
   // log de rede no console e não contamina o console-zero acima).
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
   await mockApi(page);
-  
+
   const htmlInicial = await (await fetch(url)).text();
   checa("estado carregando (loading) no HTML inicial",
     htmlInicial.includes('id="estado-carregando"') && htmlInicial.includes("Carregando dados"));
