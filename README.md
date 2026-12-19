@@ -7,6 +7,10 @@ estimado disfarçado de fato.**
 
 Demo: https://manoelvictord.github.io/simples-2027-dados/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Em 01/01/2027 o Simples Nacional muda por dentro: o DAS do MEI ganha
