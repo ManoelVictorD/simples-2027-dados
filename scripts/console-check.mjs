@@ -97,9 +97,9 @@ try {
     returnByValue: true,
   });
   const state = probe.result?.result?.value || "";
-  console.log(`console-check: ${state}`);
+  console.log(`console-check: ${String(state).replace(/[\r\n]+/g, " ")}`);
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
-  for (const m of msgs) console.log(`  ${m.slice(0, 300)}`);
+  for (const m of msgs) console.log(`  ${m.slice(0, 300).replace(/[\r\n]+/g, " ")}`);
   ws.close();
   const montou = state.startsWith(url) && !state.includes("kpi=—") && !state.endsWith("linhas=0");
   if (!montou || msgs.length > 0) process.exit(1);
