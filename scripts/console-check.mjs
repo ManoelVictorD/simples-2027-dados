@@ -99,11 +99,13 @@ try {
   const state = probe.result?.result?.value || "";
   // Sem injecao de log (CodeQL js/log-injection, 19/12/2026): valor vindo
   // da pagina nunca quebra linha no log do CI; CR e LF viram espaco.
-  const seguroParaLog = (valor) =>
-    String(valor).replace(/\r/g, " ").replace(/\n/g, " ").slice(0, 300);
-  console.log(`console-check: ${seguroParaLog(state)}`);
+  console.log(
+    `console-check: ${String(state).replace(/\r/g, " ").replace(/\n/g, " ").slice(0, 300)}`,
+  );
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
-  for (const m of msgs) console.log(`  ${seguroParaLog(m)}`);
+  for (const m of msgs) {
+    console.log(`  ${String(m).replace(/\r/g, " ").replace(/\n/g, " ").slice(0, 300)}`);
+  }
   ws.close();
   const montou = state.startsWith(url) && !state.includes("kpi=—") && !state.endsWith("linhas=0");
   if (!montou || msgs.length > 0) process.exit(1);

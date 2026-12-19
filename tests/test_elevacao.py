@@ -86,7 +86,7 @@ def test_orcamento_performance():
 def test_regressao_injecao_log_console_check():
     """CodeQL js/log-injection (19/12/2026): CR e LF removidos antes do log."""
     script = (ROOT / "scripts/console-check.mjs").read_text(encoding="utf-8")
-    assert "seguroParaLog" in script
+    assert script.count("replace(/") >= 4
     assert r"replace(/\r/g" in script
     assert r"replace(/\n/g" in script
     assert "console.log(`  ${m" not in script
