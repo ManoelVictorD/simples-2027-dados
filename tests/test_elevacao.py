@@ -81,3 +81,12 @@ def test_acessibilidade_estatica():
 def test_orcamento_performance():
     total = sum((ROOT / p).stat().st_size for p in ("docs/index.html", "docs/app.js", "docs/styles.css"))
     assert total <= 19209, f"dashboard com {total} bytes acima do orçamento { 19209 }"
+
+
+def test_regressao_injecao_log_console_check():
+    """CodeQL js/log-injection (19/12/2026): CR e LF removidos antes do log."""
+    script = (ROOT / "scripts/console-check.mjs").read_text(encoding="utf-8")
+    assert "seguroParaLog" in script
+    assert r"replace(/\r/g" in script
+    assert r"replace(/\n/g" in script
+    assert "console.log(`  ${m" not in script
