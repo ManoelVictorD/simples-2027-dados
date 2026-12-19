@@ -88,6 +88,7 @@ def test_regressao_injecao_log_console_check():
     """CodeQL js/log-injection (19/12/2026): CR e LF removidos antes do log."""
     script = (ROOT / "scripts/console-check.mjs").read_text(encoding="utf-8")
     assert script.count("replace(/") >= 4
-    assert r"replace(/\r/g" in script
-    assert r"replace(/\n/g" in script
+    # Onda H3: CR/LF apagados na forma canonica /\n|\r/g por vazio,
+    # ultima operacao antes do log (alerta #3 fechado nessa forma).
+    assert script.count(r'replace(/\n|\r/g, "")') >= 2
     assert "console.log(`  ${m" not in script
