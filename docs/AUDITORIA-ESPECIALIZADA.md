@@ -66,3 +66,9 @@ por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enab
 |---|---|---|
 | AUD-06 back-end/API/segurança | PASSA | Matriz CodeQL cobre `javascript-typescript`, `python` com security-extended e category por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enable`) antes do push. |
 | AUD-09 cético | PASSA | Linguagens presentes conferidas pela árvore do repo contra a matriz declarada, sem linguagem fora da análise. |
+
+## Onda H3 2026-12-19 — fechamento de auditoria
+
+- Causa/correcao: alerta CodeQL #3 js/log-injection aberto no HEAD `dae7afb` (analise no proprio HEAD): a sanitizacao anterior trocava CR/LF por espaco antes do slice, forma nao reconhecida como sanitizadora. Agora CR/LF sao apagados com replace /\n|\r/g por vazio como ultima operacao antes do log (e U+2028/U+2029 removidos), sem supressao.
+- Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.

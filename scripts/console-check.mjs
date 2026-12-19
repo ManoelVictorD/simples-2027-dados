@@ -97,14 +97,16 @@ try {
     returnByValue: true,
   });
   const state = probe.result?.result?.value || "";
-  // Sem injecao de log (CodeQL js/log-injection, 19/12/2026): valor vindo
-  // da pagina nunca quebra linha no log do CI; CR e LF viram espaco.
+  // Sem injecao de log (CodeQL js/log-injection #3, onda H3 19/12/2026):
+  // valor vindo da pagina tem CR/LF APAGADOS (replace /\n|\r/g por vazio,
+  // forma canonica reconhecida) como ultima operacao antes do log, alem
+  // de U+2028/U+2029; nenhuma quebra forja linha nova no log do CI.
   console.log(
-    `console-check: ${String(state).replace(/\r/g, " ").replace(/\n/g, " ").slice(0, 300)}`,
+    `console-check: ${String(state).slice(0, 300).replace(/[\u2028\u2029]/g, "").replace(/\n|\r/g, "")}`,
   );
   console.log(`console-check: ${msgs.length} mensagem(ns) no console`);
   for (const m of msgs) {
-    console.log(`  ${String(m).replace(/\r/g, " ").replace(/\n/g, " ").slice(0, 300)}`);
+    console.log(`  ${String(m).slice(0, 300).replace(/[\u2028\u2029]/g, "").replace(/\n|\r/g, "")}`);
   }
   ws.close();
   const montou = state.startsWith(url) && !state.includes("kpi=—") && !state.endsWith("linhas=0");
