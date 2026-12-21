@@ -7,4 +7,4 @@ nbconvert==7.18.0
 ipykernel==7.4.0
 jupyter_client==8.10.0
 ruff==0.17.7
-mypy==1.19.0
+mypy==2.5.0
