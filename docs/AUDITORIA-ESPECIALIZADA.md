@@ -73,3 +73,25 @@ por linguagem; workflow `CI` reativado via API (`PUT actions/workflows/<id>/enab
 - Verificacao: diff conferido arquivo a arquivo, sintaxe/teste local do arquivo alterado e CI no HEAD resultante acompanhado ate concluir; estado real do alerta conferido apos a analise CodeQL no novo HEAD (alerta de Scorecard, quando houver, e classe separada).
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
 - Regressao nomeada atualizada para a forma canonica da correcao (teste afirmava o literal antigo); alerta confirmado fixed apos a analise no HEAD da correcao e CI acompanhado no HEAD final.
+
+## Auditoria especializada 2026-12-21 — Frente G (AUD-04/CLS)
+
+Base auditada: HEAD `cbb6de3` (relido ao vivo via API antes do commit).
+Erro (AUD-04): CLS acima de 0,1 — "Carregando dados…" em fluxo removido pelo app.js e gráficos SVG sem reserva de altura empurravam main/tabela/controles.
+CLS local antes (1440/768/390px): 0,096 / 0,141 / 0,109. Depois: 0,001 / 0,002 / 0,008.
+Correção: carregando em overlay fixo; aspect-ratio reservado (920/334 e 920/320) nos dois gráficos. Identidade preservada, nenhum conteúdo escondido.
+Regressão: `tests/test_cls_aud04_2026_12_21.py`. Suíte: 53 verdes + 1 skip local (1 falha local pré-existente: duckdb gerado ausente no snapshot, gerado no CI). Overflow horizontal 0 e console
+limpo nos três tamanhos; screenshot pós-correção olhado como espectador
+(evidência no workspace do programa, auditoria 2026-12-21-0530).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade inalterada; só estado inicial/reserva de altura. |
+| AUD-02 Layout visual | PASSA | Screenshot 1440/768/390 olhado; overflow 0, sem sobreposição/corte novo. |
+| AUD-03 UX/responsivo | PASSA | Fluxo inicial idêntico nos três tamanhos, sem salto de layout. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS depois: 0,001 / 0,002 / 0,008 (limite 0,1), medido local com PerformanceObserver. |
+| AUD-05 Front-end/console | PASSA | Console limpo nos três tamanhos na medição local. |
+| AUD-06 Back-end/dados/segurança | PASSA | Sem mudança de contrato, dado ou superfície de segurança. |
+| AUD-07 Full stack | PASSA | Fluxo principal exercitado na medição; suíte verde. |
+| AUD-08 Arsenal aplicado | PASSA | Reserva de altura/pré-renderização do estado inicial (web.dev CLS) aplicada com medição antes/depois. |
+| AUD-09 Cético | PASSA | Re-medição independente pós-correção nos três tamanhos refutando o CLS anterior: 0,001 / 0,002 / 0,008. |

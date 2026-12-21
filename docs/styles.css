@@ -61,7 +61,12 @@ a { color: var(--verde-claro); }
 @media (max-width: 900px) { table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
 
 /* Estados de interface (A95): carregando/vazio/erro */
-.estado-carregando{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;margin:0 0 1rem;border:1px dashed currentColor;border-radius:8px;font-size:.95rem}
+/* AUD-04/CLS 21/12/2026: carregando vira overlay fixo (remover não
+   empurra o conteúdo) e os gráficos reservam a proporção do SVG. */
+.estado-carregando{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.9rem 1rem;background:var(--papel);font-size:.95rem}
+#grafico-das{aspect-ratio:920/334}
+#grafico-acerto{aspect-ratio:920/320}
+.grafico svg{display:block;width:100%;height:auto}
 .estado-carregando::before{content:"";width:.8rem;height:.8rem;border-radius:50%;background:currentColor;opacity:.55;animation:estado-pulso 1.1s ease-in-out infinite}
 @keyframes estado-pulso{50%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.estado-carregando::before{animation:none}}
