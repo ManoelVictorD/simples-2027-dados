@@ -94,3 +94,12 @@ critério seria NÃO PASSA do próprio especialista.
 Arsenal 17/12 aplicado a este repo: evidence-dev/evidence: BI como código SQL+Markdown — dataset versionado com metodologia; tradingview/lightweight-charts: N/A, série curta editorial. Watchlist
 edge-ai-for-beginners e Qwen-SVG (sem licença) NÃO são referência
 aprovada e não foram usadas.
+
+## Atualização ESP-12 (2026-12-21): Semgrep como segunda SAST
+
+O Semgrep entrou no CI como segunda ferramenta de SAST ao lado do
+CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
+`semgrep scan --config auto --severity ERROR --error` com SARIF
+enviado ao code scanning. Achado de severidade ERROR reprova o job.
+Regras gratuitas do registro público, sem conta paga. Evidência: job
+`semgrep` no workflow e CI verde no HEAD desta atualização.

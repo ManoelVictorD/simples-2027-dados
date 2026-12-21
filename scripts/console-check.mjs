@@ -37,7 +37,8 @@ try {
   let wsUrl = null;
   for (let i = 0; i < 150 && !wsUrl; i += 1) {
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/json/list`);
+      // Justificativa do nosemgrep na linha seguinte: endpoint CDP do Chrome headless lançado por este script, só em loopback (127.0.0.1), sem tráfego de rede; TLS não se aplica ao CDP local.
+      const res = await fetch(`http://127.0.0.1:${port}/json/list`); // nosemgrep: typescript.react.security.react-insecure-request.react-insecure-request
       const j = await res.json();
       wsUrl = j[0]?.webSocketDebuggerUrl || null;
     } catch { /* aguardando o navegador subir */ }
