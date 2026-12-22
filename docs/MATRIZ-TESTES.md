@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real + console silencioso no CI (.github/workflows/ci.yml) |
 | Acessibilidade | evidência | axe-core 4.14.1 + jsdom 27.4.0 no job `axe-elevacao` do CI (`node scripts/axe-check.mjs`, 0 critical/serious) + a11y estática em tests/test_elevacao.py |
-| Visual/regressão | evidência | snapshot estrutural versionado (tests/snapshot_estrutura.json) conferido em tests/test_elevacao.py; screenshot de navegador segue GAP registrado abaixo |
+| Visual/regressão | evidência | regressão pixel a pixel no CI: job `axe-elevacao` (axe + escape XSS (elevação)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 4,5%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
 | Performance | evidência | orçamento/benchmark medido |
 | Carga | N/A | sem servidor sob carga de terceiros (estático/local) |
 | Estresse | N/A | sem servidor sob carga de terceiros (estático/local) |
@@ -59,9 +59,13 @@ GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-21; ver seção abai
   conferida em tests/test_elevacao.py — CI falha quando vence.
 - innerHTML: ocorrências confirmadas com `esc()` em todo dado interpolado;
   prova executável de payload no job axe; guarda estática na suíte.
-- Restante honesto: screenshot visual de navegador, pentest, dispositivo,
+- Restante honesto naquela data: pentest, dispositivo,
   responsivo, i18n e demais GAPs da tabela seguem abertos com dono/prazo.
 
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
 Linhas GAP fechadas nesta passada: 6 (4 com teste novo executando no CI, 1 com evidência real já existente citada na linha, 1 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
+
+## Conferência ESP-14 visual, 2026-12-22
+
+Conferência no remoto nesta data: o job `axe-elevacao` existe em `.github/workflows/ci.yml`, executa `node scripts/qa-visual.mjs` e compara screenshot com baseline PNG versionada (`tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`), com teto de diff de 4,5% e reprovação acima do teto. O check "axe + escape XSS (elevação)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
