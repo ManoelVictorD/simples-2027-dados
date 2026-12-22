@@ -14,7 +14,7 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Sistema | evidência | fluxo completo exercitado pela suíte + demo publicada |
 | E2E/UI | evidência | navegador real + console silencioso no CI (.github/workflows/ci.yml) |
 | Acessibilidade | evidência | axe-core 4.14.1 + jsdom 27.4.0 no job `axe-elevacao` do CI (`node scripts/axe-check.mjs`, 0 critical/serious) + a11y estática em tests/test_elevacao.py |
-| Visual/regressão | evidência | regressão pixel a pixel no CI: job `axe-elevacao` (axe + escape XSS (elevação)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, que compara o screenshot com as baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`, contando pixels com diferença de canal maior que 16 e reprovando acima do teto de 4,5%; conferido no remoto em 2026-12-22, check do job com conclusão success no HEAD anterior a esta correção |
+| Visual/regressão | evidência | regressão pixel a pixel no CI: job `axe-elevacao` (axe + escape XSS (elevação)) em `.github/workflows/ci.yml` roda `node scripts/qa-visual.mjs`, comparando screenshot com baselines PNG versionadas `tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png` (pixels com diferença de canal maior que 16, teto de 4,5%); conferido no remoto em 2026-12-22, check success no HEAD anterior |
 | Performance | evidência | orçamento/benchmark medido |
 | Carga | N/A | sem servidor sob carga de terceiros (estático/local) |
 | Estresse | N/A | sem servidor sob carga de terceiros (estático/local) |
@@ -68,4 +68,4 @@ Linhas GAP fechadas nesta passada: 6 (4 com teste novo executando no CI, 1 com e
 
 ## Conferência ESP-14 visual, 2026-12-22
 
-Conferência no remoto nesta data: o job `axe-elevacao` existe em `.github/workflows/ci.yml`, executa `node scripts/qa-visual.mjs` e compara screenshot com baseline PNG versionada (`tests/visual-baselines/desktop.png`, `tests/visual-baselines/tablet.png` e `tests/visual-baselines/mobile.png`), com teto de diff de 4,5% e reprovação acima do teto. O check "axe + escape XSS (elevação)" concluiu success no HEAD conferido antes desta correção da matriz. Menções antigas a lacuna visual em seções datadas anteriores são registro histórico superado por esta conferência; a linha Visual/regressão acima é o estado vigente.
+Job, script e baselines da linha Visual/regressão conferidos no remoto nesta data; menções antigas a lacuna visual são registro histórico superado.
