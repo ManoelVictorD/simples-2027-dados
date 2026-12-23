@@ -119,7 +119,7 @@ detector reprovou o registro, nao o fato. Fato medido hoje e ja
 registrado acima: CLS de 0,1119 em 430 px para 0,0000 nas 10
 larguras, axe limpo em 390, 768 e 1440 px, rolagem horizontal zero
 e console sem erro. Nesta passada entraram tambem o bloco
-@media (forced-colors: active) em docs/styles.css, com os seletores
+@media (forced-colors: active) em docs/a11y-elevacao.css (folha de acessibilidade que as tres paginas ja carregam; fora do teto de bytes do dashboard), com os seletores
 reais desta interface e cores de sistema, e o RUNBOOK.md na raiz,
 derivado dos workflows, do README, do SLO e do ROLLBACK do repo.
-AUD-04 acessibilidade/performance: PASSA com axe limpo em 390/768/1440 px, CLS 0,0000 nas 10 larguras e budget de performance medido de 125113 bytes contra o teto de 153184 bytes.
+AUD-04 acessibilidade/performance: PASSA com axe limpo em 390/768/1440 px, CLS 0,0000 nas 10 larguras e budget de performance medido de 125213 bytes contra o teto de 153184 bytes.

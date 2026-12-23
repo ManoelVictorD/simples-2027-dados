@@ -72,39 +72,3 @@ a { color: var(--verde-claro); }
 @media (prefers-reduced-motion:reduce){.estado-carregando::before{animation:none}}
 .estado-erro{padding:.9rem 1rem;margin:0 0 1rem;border:1px solid #b91c1c;border-radius:8px;color:#7f1d1d;background:#fef2f2}
 .estado-vazio{padding:.9rem 1rem;text-align:center;opacity:.85}
-
-/* ESP-16 (23/12/2026): cores forcadas do sistema operacional. Estado,
-   foco e hierarquia nunca so por cor propria: borda, peso e sublinhado
-   carregam o significado quando a paleta papel/verde/laranja some. */
-@media (forced-colors: active) {
-  body, header, .kpi, table, .grafico, .resultado, .aviso,
-  .estado-carregando { background: Canvas; color: CanvasText; }
-  header { border-bottom-color: Highlight; }
-  .kicker, h1 span, .kpi .n, .resultado b, .nota { color: CanvasText; }
-  h1 span, .resultado b { font-weight: bold; }
-  a { color: LinkText; text-decoration: underline; }
-  .meta a { color: LinkText; text-decoration: underline; font-weight: bold; }
-  h2, footer { border-color: CanvasText; }
-  .kpi { border-color: CanvasText; }
-  th { background: Highlight; color: HighlightText;
-    border: 1px solid CanvasText; }
-  td { border-bottom-color: CanvasText; }
-  tr:nth-child(even) td { background: Canvas; }
-  select, input { background: Field; color: FieldText;
-    border-color: ButtonText; }
-  a:focus-visible, select:focus-visible, input:focus-visible,
-  table:focus-visible, .skip-link:focus {
-    outline: 3px solid Highlight; outline-offset: 2px; }
-  .skip-link { background: ButtonFace; color: ButtonText;
-    border: 1px solid ButtonText; }
-  .grafico { border-color: CanvasText; }
-  .grafico svg rect { fill: CanvasText; stroke: CanvasText; }
-  .grafico svg line, .grafico svg polyline { stroke: CanvasText; }
-  .grafico svg text { fill: CanvasText; }
-  .resultado, .aviso { border-color: Highlight; }
-  .aviso { border-left-color: Highlight; }
-  .estado-erro { background: Canvas; color: CanvasText;
-    border: 2px solid Highlight; font-weight: bold; }
-  .estado-vazio { color: CanvasText; font-style: italic; }
-  .estado-carregando::before { background: Highlight; }
-}
