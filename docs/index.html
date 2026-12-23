@@ -22,7 +22,7 @@
     caixa acaba e dezembro concentra os prazos que decidem o ano. Aqui os
     números estão juntos, com fonte e data — e o que ainda não tem valor
     oficial fica fora da vitrine, sinalizado.</p>
-    <p class="meta"><span id="versao">dataset</span> · <span id="gerado"></span> ·
+    <p class="meta"><span id="versao">dataset v1.0.0</span> · <span id="gerado">gerado em 14/12/2026</span> ·
     <a href="https://github.com/ManoelVictorD/simples-2027-dados">código e dados no GitHub</a> ·
     <a href="metodologia.html">metodologia</a> · <a href="fontes.html">fontes</a></p>
   </div>
@@ -30,10 +30,10 @@
 <main class="wrap" id="conteudo">
 <div id="estado-carregando" class="estado-carregando" role="status" aria-busy="true">Carregando dados…</div>
   <section class="kpis" aria-label="Indicadores principais">
-    <div class="kpi"><div class="n" id="kpi-das2026">—</div><div class="l">DAS-MEI comércio e serviços em 2026</div></div>
-    <div class="kpi"><div class="n" id="kpi-acrescimo">—</div><div class="l">parcela fixa nova de CBS/IBS em 2027</div></div>
-    <div class="kpi"><div class="n" id="kpi-eventos">—</div><div class="l">prazos e vigências dez/2026–mar/2027</div></div>
-    <div class="kpi"><div class="n" id="kpi-reserva">—</div><div class="l">reserva do exemplo publicado do acerto</div></div>
+    <div class="kpi"><div class="n" id="kpi-das2026">R$&nbsp;87,05</div><div class="l">DAS-MEI comércio e serviços em 2026</div></div>
+    <div class="kpi"><div class="n" id="kpi-acrescimo">+R$&nbsp;1,00</div><div class="l">parcela fixa nova de CBS/IBS em 2027</div></div>
+    <div class="kpi"><div class="n" id="kpi-eventos">16</div><div class="l">prazos e vigências dez/2026–mar/2027</div></div>
+    <div class="kpi"><div class="n" id="kpi-reserva">R$&nbsp;12.672,00</div><div class="l">reserva do exemplo publicado do acerto</div></div>
   </section>
 
   <section>
@@ -74,7 +74,7 @@
       <label for="aliquota">Alíquota efetiva (%):</label>
       <input id="aliquota" type="number" min="0" max="99" step="0.01" value="10.56">
     </div>
-    <div id="resultado-acerto" class="resultado"></div>
+    <div id="resultado-acerto" class="resultado">DAS de dezembro sem o acerto: <b>R$&nbsp;5.280,00</b> · com o acerto: <b>R$&nbsp;17.952,00</b> (3,40x) · diferença a reservar até 20/01/2027: <b>R$&nbsp;12.672,00</b>.</div>
     <div id="grafico-acerto" class="grafico"></div>
     <p class="nota">Gráfico: diferença de reserva por valor a receber, nas
     quatro alíquotas do dataset (recebido de dezembro fixo em R$ 50 mil).

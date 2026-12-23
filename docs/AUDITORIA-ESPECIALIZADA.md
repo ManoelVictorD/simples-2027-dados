@@ -95,3 +95,30 @@ limpo nos três tamanhos; screenshot pós-correção olhado como espectador
 | AUD-07 Full stack | PASSA | Fluxo principal exercitado na medição; suíte verde. |
 | AUD-08 Arsenal aplicado | PASSA | Reserva de altura/pré-renderização do estado inicial (web.dev CLS) aplicada com medição antes/depois. |
 | AUD-09 Cético | PASSA | Re-medição independente pós-correção nos três tamanhos refutando o CLS anterior: 0,001 / 0,002 / 0,008. |
+
+## 2026-12-23: AUD-04 CLS do estado inicial (correção na mesma passada)
+
+Erro: CLS local de 0,112 em 430 px, acima do orçamento de 0,1, com
+deslocamento do `main`. Causa provada servindo o snapshot: a linha de
+metadados do cabeçalho nascia com "dataset" e data vazia; quando o
+`app.js` preenchia "dataset v1.0.0" e "gerado em 14/12/2026", o texto
+quebrava para mais uma linha e empurrava o conteúdo 21,06 px (uma
+linha exata), medido nos retângulos anterior e atual do evento de
+layout shift. Correção na causa, sem mudar a identidade visual:
+estado inicial pré-renderizado no HTML com os mesmos valores que o
+JavaScript escreve (metadados, quatro KPIs e o resultado do acerto
+com os valores padrão). O conteúdo principal existe sem JavaScript e
+nada muda de altura na montagem. Regressão nomeada:
+`tests/test_regressao_cls_estado_inicial.py`, falhando antes e
+passando depois.
+
+CLS local antes e depois, nas 10 larguras (320, 390, 430, 768, 1024,
+1280, 1440, 1920, celular em paisagem 844x390, tablet em paisagem
+1024x768): antes 0,0636, 0,0082, 0,1119, 0,0025, 0,0032, 0,0020,
+0,0014, 0,0000, 0,0079 e 0,0033; depois 0,0000 em todas. Rolagem
+horizontal zero nas 10 larguras, axe sem violações em 390, 768 e
+1440 px e console sem erro.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-04 Acessibilidade e performance visual | PASSA (pós-correção) | CLS 0,0000 nas 10 larguras, axe limpo, regressão nomeada |
