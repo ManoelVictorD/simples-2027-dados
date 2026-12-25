@@ -822,10 +822,10 @@
   ],
   "gerado_em": "2026-12-14",
   "hashes_raw_sha256": {
-    "a_verificar.csv": "fa6450c0a006b84f4838c965f2f7ad0ce0e04b4cd70ffffd50d4d93c9350b4d0",
+    "a_verificar.csv": "a7df56fa1604556e6b1733071f7e80eddfc0978983e2e5aa99ef7f02a6d8fa80",
     "calendario.csv": "41e850e6a3807abe074aee65203316daf3f08c0cca5dbba87dc38628ab7f71cf",
-    "das_mei_parcelas.csv": "66147558bfe40c4b447b5e1dc8f6a09cc185a53dc8eff75b078f87a5f01e528d",
-    "fontes.csv": "2605b8e29f116f5ec30d94f3980cc69d589bc24e30d84fe08f5465ef48fe7cfa",
+    "das_mei_parcelas.csv": "8d0423465fd635a7c136d42a82db87b20c79e01bca4bb10a4a4ad32e23f104d5",
+    "fontes.csv": "7eb24d218216a69b2ac980ad33caba1ff2c1babad611a8414de3fcad2668b8cb",
     "simulacao_cenarios.csv": "1383e6dc79812ad342e18f465d0b74ba035a4bd7a0a71cc7f19851dcc2e150c2"
   },
   "salario_minimo_exemplo": 1621.0,
