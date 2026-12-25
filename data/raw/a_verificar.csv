@@ -1,6 +1,6 @@
 item,status,motivo,fonte_consultada,data_consulta
-salario-minimo-2027,SEM_VALOR_OFICIAL,Salário mínimo de 2027 ainda não oficializado em 14/12/2026; projeções entre R$ 1.740 e R$ 1.743 divergem e não entram como fato — a demo usa controle deslizante,sm-2027-projecao,2026-12-14
+salario-minimo-2027,SEM_VALOR_OFICIAL,"Salário mínimo de 2027 ainda não oficializado em 14/12/2026; projeções entre R$ 1.740 e R$ 1.743 divergem e não entram como fato, a demo usa controle deslizante",sm-2027-projecao,2026-12-14
 parcelas-mei-2029-2033,SEM_VALOR_OFICIAL,"Valores fixos oficiais do MEI de 2029 a 2033 não localizados; a tabela traz cenário modelado pela fração constitucional do ICMS/ISS, sinalizado como modelado",transicao-ibs,2026-12-14
-partilha-anexos-i-v,NAO_COLETADO,"Partilha detalhada dos Anexos I a V por ano (2027–2033) não transcrita nesta versão; o dataset cobre DAS do MEI, calendário e acerto",cgsn-190-totvs,2026-12-14
-dasn-simei-2027,FORA_DA_JANELA,"DASN-SIMEI de 2026 vence em 31/05/2027, fora da janela dez/2026–mar/2027 do calendário",fechamento-2026,2026-12-14
+partilha-anexos-i-v,NAO_COLETADO,"Partilha detalhada dos Anexos I a V por ano (2027 a 2033) não transcrita nesta versão; o dataset cobre DAS do MEI, calendário e acerto",cgsn-190-totvs,2026-12-14
+dasn-simei-2027,FORA_DA_JANELA,"DASN-SIMEI de 2026 vence em 31/05/2027, fora da janela dez/2026 a mar/2027 do calendário",fechamento-2026,2026-12-14
 aliquota-cbs-referencia,NAO_APLICAVEL_AO_DAS,Alíquota de referência da CBS de 2027 não altera o DAS de quem recolhe pelo Simples; só importa para o regime regular,transicao-ibs,2026-12-14

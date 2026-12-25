@@ -22,7 +22,7 @@ function esc(valor) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 function brl(valor) {
-  if (valor == null) return "—";
+  if (valor == null) return "-";
   return Number(valor).toLocaleString("pt-BR",
     { style: "currency", currency: "BRL" });
 }
@@ -69,7 +69,7 @@ function graficoDas() {
   svg += '<line x1="40" y1="' + base + '" x2="' + (largura - 20) +
     '" y2="' + base + '" stroke="#1a1f1a" stroke-width="2"></line>';
   svg += '<text x="50" y="18" font-size="13">Fixos de consumo/mês ' +
-    '(ICMS+ISS+CBS+IBS, comércio e serviços) — cinza tracejado = ' +
+    '(ICMS+ISS+CBS+IBS, comércio e serviços), cinza tracejado = ' +
     "cenário modelado</text>";
   return svg + "</svg>";
 }
@@ -123,7 +123,7 @@ function renderAcerto() {
   var com = (recebido + aReceber) * aliq;
   var diferenca = com - sem;
   var multiplo = sem > 0 ? (com / sem).toLocaleString("pt-BR",
-    { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x" : "—";
+    { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "x" : "-";
   el("resultado-acerto").innerHTML =
     "DAS de dezembro sem o acerto: <b>" + esc(brl(sem)) + "</b> · " +
     "com o acerto: <b>" + esc(brl(com)) + "</b> (" + esc(multiplo) +
@@ -180,7 +180,7 @@ function renderCalendario() {
   var linhas = D.calendario.filter(function (c) { return !tipo || c.tipo === tipo; });
   if (!linhas.length) {
     el("tabela-calendario").querySelector("tbody").innerHTML =
-      '<tr><td colspan="4" class="estado-vazio">Nenhum prazo deste tipo no calendário — troque o filtro para ver os demais.</td></tr>';
+      '<tr><td colspan="4" class="estado-vazio">Nenhum prazo deste tipo no calendário, troque o filtro para ver os demais.</td></tr>';
     return;
   }
   el("tabela-calendario").querySelector("tbody").innerHTML =

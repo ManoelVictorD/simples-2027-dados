@@ -4,7 +4,7 @@
       "data_consulta": "2026-12-14",
       "fonte_consultada": "sm-2027-projecao",
       "item": "salario-minimo-2027",
-      "motivo": "Salário mínimo de 2027 ainda não oficializado em 14/12/2026; projeções entre R$ 1.740 e R$ 1.743 divergem e não entram como fato — a demo usa controle deslizante",
+      "motivo": "Salário mínimo de 2027 ainda não oficializado em 14/12/2026; projeções entre R$ 1.740 e R$ 1.743 divergem e não entram como fato, a demo usa controle deslizante",
       "status": "SEM_VALOR_OFICIAL"
     },
     {
@@ -18,14 +18,14 @@
       "data_consulta": "2026-12-14",
       "fonte_consultada": "cgsn-190-totvs",
       "item": "partilha-anexos-i-v",
-      "motivo": "Partilha detalhada dos Anexos I a V por ano (2027–2033) não transcrita nesta versão; o dataset cobre DAS do MEI, calendário e acerto",
+      "motivo": "Partilha detalhada dos Anexos I a V por ano (2027 a 2033) não transcrita nesta versão; o dataset cobre DAS do MEI, calendário e acerto",
       "status": "NAO_COLETADO"
     },
     {
       "data_consulta": "2026-12-14",
       "fonte_consultada": "fechamento-2026",
       "item": "dasn-simei-2027",
-      "motivo": "DASN-SIMEI de 2026 vence em 31/05/2027, fora da janela dez/2026–mar/2027 do calendário",
+      "motivo": "DASN-SIMEI de 2026 vence em 31/05/2027, fora da janela dez/2026 a mar/2027 do calendário",
       "status": "FORA_DA_JANELA"
     },
     {
@@ -399,7 +399,7 @@
       "inss": 194.52,
       "inss_pct_salario_minimo": 12.0,
       "iss_fixo": 4.5,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 2418.24,
       "total_mensal": 201.52
@@ -415,7 +415,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 996.6,
       "total_mensal": 83.05
@@ -431,7 +431,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 4.5,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1056.6,
       "total_mensal": 88.05
@@ -447,7 +447,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 4.5,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1044.6,
       "total_mensal": 87.05
@@ -463,7 +463,7 @@
       "inss": 194.52,
       "inss_pct_salario_minimo": 12.0,
       "iss_fixo": 4.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 2418.24,
       "total_mensal": 201.52
@@ -479,7 +479,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 996.6,
       "total_mensal": 83.05
@@ -495,7 +495,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 4.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1056.6,
       "total_mensal": 88.05
@@ -511,7 +511,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 4.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1044.6,
       "total_mensal": 87.05
@@ -527,7 +527,7 @@
       "inss": 194.52,
       "inss_pct_salario_minimo": 12.0,
       "iss_fixo": 3.5,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 2418.24,
       "total_mensal": 201.52
@@ -543,7 +543,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 996.6,
       "total_mensal": 83.05
@@ -559,7 +559,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 3.5,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1056.6,
       "total_mensal": 88.05
@@ -575,7 +575,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 3.5,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1044.6,
       "total_mensal": 87.05
@@ -591,7 +591,7 @@
       "inss": 194.52,
       "inss_pct_salario_minimo": 12.0,
       "iss_fixo": 3.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 2418.24,
       "total_mensal": 201.52
@@ -607,7 +607,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 996.6,
       "total_mensal": 83.05
@@ -623,7 +623,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 3.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1056.6,
       "total_mensal": 88.05
@@ -639,7 +639,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 3.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1044.6,
       "total_mensal": 87.05
@@ -655,7 +655,7 @@
       "inss": 194.52,
       "inss_pct_salario_minimo": 12.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 2418.24,
       "total_mensal": 201.52
@@ -671,7 +671,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 996.6,
       "total_mensal": 83.05
@@ -687,7 +687,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1056.6,
       "total_mensal": 88.05
@@ -703,7 +703,7 @@
       "inss": 81.05,
       "inss_pct_salario_minimo": 5.0,
       "iss_fixo": 0.0,
-      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante — valor oficial ainda não publicado",
+      "obs": "Cenário modelado: ICMS/ISS na fração constitucional do ano e diferença migrada ao IBS, total fixo constante, valor oficial ainda não publicado",
       "status_valor": "modelado_transicao",
       "total_anual": 1044.6,
       "total_mensal": 87.05
@@ -717,7 +717,7 @@
       "editor": "Comitê Gestor do Simples Nacional (texto reproduzido)",
       "fonte_id": "cgsn-196-2026",
       "tipo": "resolução",
-      "titulo": "Resolução CGSN nº 196, de 16 de novembro de 2026 (DOU 24/11/2026) — art. 144-C, fim do regime de caixa e novas tabelas",
+      "titulo": "Resolução CGSN nº 196, de 16 de novembro de 2026 (DOU 24/11/2026): art. 144-C, fim do regime de caixa e novas tabelas",
       "url": "https://taxpratico.com.br/detalhes-artigo/resolucao-cgsn-no-196-de-16-de-novembro-de-2026"
     },
     {
@@ -735,7 +735,7 @@
       "editor": "Pactual Contabilidade (análise da LC 214/2025 e da Resolução CGSN 190/2026)",
       "fonte_id": "cgsn-190-mei",
       "tipo": "análise",
-      "titulo": "O que a Reforma Tributária muda para o MEI — valores fixos de IBS/CBS em 2027 e 2028 (CBS R$ 0,994 e IBS R$ 0,006)",
+      "titulo": "O que a Reforma Tributária muda para o MEI: valores fixos de IBS/CBS em 2027 e 2028 (CBS R$ 0,994 e IBS R$ 0,006)",
       "url": "https://www.pactualcontabilidade.com.br/2026/09/04/o-que-a-reforma-tributaria-muda-para-o-mei-entenda-as-mudancas-em-2026-e-2027/"
     },
     {
@@ -744,7 +744,7 @@
       "editor": "TOTVS (análise da Resolução CGSN 190/2026)",
       "fonte_id": "cgsn-190-totvs",
       "tipo": "análise",
-      "titulo": "Simples Nacional é adaptado à Reforma Tributária — Resoluções CGSN nº 190 a 193 e tabelas 2027–2033",
+      "titulo": "Simples Nacional é adaptado à Reforma Tributária: Resoluções CGSN nº 190 a 193 e tabelas 2027 a 2033",
       "url": "https://www.totvs.com/blog/fiscal-clientes/simples-nacional-e-adaptado-a-reforma-tributaria-resolucoes-cgsn-no-190-a-193-trazem-novas-regras/"
     },
     {
@@ -798,13 +798,13 @@
       "editor": "NFE.io (documentação da NT SE/CGNFS-e 009)",
       "fonte_id": "nfse-nt009",
       "tipo": "documentação técnica",
-      "titulo": "NT-009 da NFS-e nacional — ajustes de IBS/CBS, produção em 07/12/2026 e Release 4 (Simples) em 24/12/2026",
+      "titulo": "NT-009 da NFS-e nacional: ajustes de IBS/CBS, produção em 07/12/2026 e Release 4 (Simples) em 24/12/2026",
       "url": "https://nfe.io/docs/legislacao/nt-009-nfse-nacional/"
     },
     {
       "data_acesso": "2026-12-14",
       "data_publicacao": "2026-12-06",
-      "editor": "Solidy Consulting (roteiro da Receita Federal de 01–02/12/2026)",
+      "editor": "Solidy Consulting (roteiro da Receita Federal de 01 a 02/12/2026)",
       "fonte_id": "receitas-anteriores",
       "tipo": "análise",
       "titulo": "Simples 2027: receita e folha no PGDAS-D até 20/12/2026 (art. 144-D)",
@@ -816,7 +816,7 @@
       "editor": "UseFran (cronograma da LC 214/2025)",
       "fonte_id": "transicao-ibs",
       "tipo": "guia",
-      "titulo": "Cronograma da reforma tributária de 2026 a 2033 — ICMS/ISS em 9/10, 8/10, 7/10 e 6/10 de 2029 a 2032",
+      "titulo": "Cronograma da reforma tributária de 2026 a 2033: ICMS/ISS em 9/10, 8/10, 7/10 e 6/10 de 2029 a 2032",
       "url": "https://usefran.com.br/blog/cronograma-da-reforma-tributaria-de-2026-a-2033-explicado"
     }
   ],

@@ -20,7 +20,7 @@ ROTULOS = {
 
 def _brl(v) -> str:
     if v is None:
-        return "—"
+        return "-"
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
@@ -47,7 +47,7 @@ def render() -> Path:
     ex = a["exemplo_publicado"]
     fontes = "".join(
         f'<li><a href="{html.escape(f["url"], quote=True)}">'
-        f'{html.escape(f["titulo"])}</a> — {html.escape(f["editor"])}, '
+        f'{html.escape(f["titulo"])}</a>, {html.escape(f["editor"])}, '
         f'publicado em {html.escape(f["data_publicacao"])}, '
         f'acessado em {html.escape(f["data_acesso"])}</li>'
         for f in m["fontes"])
@@ -57,7 +57,7 @@ def render() -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Simples 2027 em dados — relatório</title>
+<title>Simples 2027 em dados: relatório</title>
 <style>
 body{{font-family:Helvetica,Arial,sans-serif;background:#f7f5ee;color:#1a1f1a;margin:0}}
 header{{background:#14532d;color:#fff;padding:2.5rem 1.25rem}}
@@ -74,8 +74,8 @@ td{{border-bottom:1px solid #d8d2c0;padding:.45rem .5rem}}
 </head>
 <body>
 <header><h1>Simples <span>2027</span> em dados</h1>
-<p>DAS do MEI, calendário dez/2026–mar/2027 e acerto do regime de caixa,
-com fonte e data por número — foto de {html.escape(m['gerado_em'])}.
+<p>DAS do MEI, calendário dez/2026 a mar/2027 e acerto do regime de caixa,
+com fonte e data por número, foto de {html.escape(m['gerado_em'])}.
 Valor sem confirmação oficial fica fora da vitrine ou sinalizado como
 cenário modelado.</p></header>
 <main>
@@ -97,14 +97,14 @@ Linhas de 2033 são cenário modelado de transição, não valor oficial.</p>
 <th>ISS</th><th>CBS</th><th>IBS</th><th>Total/mês</th><th>Status</th></tr>
 </thead><tbody>{linhas_das}</tbody></table>
 <h2>O acerto do regime de caixa (art. 144-C)</h2>
-<p>No exemplo publicado — R$ 50 mil recebidos em dezembro e R$ 120 mil
-a receber em 31/12, alíquota efetiva de 10,56% — o DAS de dezembro
+<p>No exemplo publicado, R$ 50 mil recebidos em dezembro e R$ 120 mil
+a receber em 31/12, alíquota efetiva de 10,56%, o DAS de dezembro
 salta de {_brl(ex['das_sem_acerto'])} para {_brl(ex['das_com_acerto'])},
 {str(ex['multiplo']).replace('.', ',')}x, com vencimento em 20/01/2027.
-Não é imposto novo: é antecipação — o recebimento em 2027 não entra de
+Não é imposto novo: é antecipação, o recebimento em 2027 não entra de
 novo na receita. A simulação completa por faixa de recebível está em
 <code>data/processed/simulacao.csv</code>.</p>
-<h2>Calendário dez/2026–mar/2027</h2>
+<h2>Calendário dez/2026 a mar/2027</h2>
 <table><thead><tr><th>Data</th><th>Evento</th><th>Quem</th><th>Tipo</th>
 </tr></thead><tbody>{linhas_cal}</tbody></table>
 <div class="aviso"><h3>Leitura honesta</h3>
