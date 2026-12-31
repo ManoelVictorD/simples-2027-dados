@@ -103,3 +103,19 @@ CodeQL, no molde da frota: `pipx install semgrep==1.188.0` e
 enviado ao code scanning. Achado de severidade ERROR reprova o job.
 Regras gratuitas do registro público, sem conta paga. Evidência: job
 `semgrep` no workflow e CI verde no HEAD desta atualização.
+
+## Virada de 2026 para 2027: conferência das tabelas (31/12/2026)
+
+Partida: `9d7002e6b637e296b70d0ad39cde53fc095de9f1` relido antes do envio. Este repositório publica
+DAS do MEI, calendário e acerto de caixa como dado aberto; a
+passada olhou cada prática contra esse material.
+
+| Prática | Resultado | Como foi conferido |
+|---|---|---|
+| ESP-08 Desktop | N/A | busca por Electron e BrowserWindow vazia; entrega é relatório e página parados |
+| ESP-09 IoT/embarcado | N/A | nenhum firmware, ESP32 ou MQTT no código que gera as tabelas |
+| ESP-10 Cloud/DevOps/SRE | N/A | processo residente zero; decisão caixa-preta e caixa-branca com gatilho em docs/SLO.md |
+| ESP-11 Segurança ofensiva | N/A | página estática, sem login, sem cadastro, sem identificador de gente |
+| ESP-12 Defensiva/AppSec | PASSA | padrão PW.5.1 escrito para o Python de dados em docs/CODIFICACAO-SEGURA.md e cobrado pelo Ruff |
+| ESP-13 Privacidade/LGPD | N/A | tabela oficial pública e parâmetro agregado; controlador e operador não existem aqui |
+| ESP-14 QA | PASSA | MC/DC sobre acerto_caixa: receita, a receber e as duas bordas da alíquota, cada recusa isolada em teste |

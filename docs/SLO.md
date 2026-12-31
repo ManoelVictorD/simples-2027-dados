@@ -7,3 +7,14 @@
 - **Recuperação:** rollback pela release anterior (docs/ROLLBACK.md);
   dado local do usuário não é tocado pela recuperação.
 - **Revisão:** SLO e orçamento revistos a cada rotação de especialistas.
+
+## Caixa-preta e caixa-branca: decisão de 31/12/2026 (ESP-10)
+
+Não há serviço residente: 0 processos próprios, o produto é
+conjunto de dados e relatório estático gerado por comando. Sem
+comportamento de servidor para sondar de fora nem métrica interna
+de processo, o monitoramento caixa-preta combinado ao caixa-branca
+não tem superfície. Gatilho nomeado: se os dados passarem a ser
+servidos por API própria a quem consulta, entram sonda externa de
+sintoma, métrica interna de causa e regra de chamado antes da
+estreia dessa API.

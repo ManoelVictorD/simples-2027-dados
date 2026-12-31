@@ -13,3 +13,12 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Operador e instrução do controlador: fronteira de 31/12/2026
+
+As tabelas são públicas, de fonte oficial, e a simulação usa
+parâmetros agregados sem identificar contribuinte. Sem dado
+pessoal, não há controlador nem operador, e o artigo 39 da LGPD
+não incide. Se uma fonte futura trouxer dado de empresa ou pessoa
+identificável, o registro de instrução do controlador nasce antes
+de essa fonte entrar no conjunto.
