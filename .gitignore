@@ -22,3 +22,8 @@ mutants/
 # Caches de ferramenta (nunca versionar)
 .mypy_cache/
 .ruff_cache/
+
+# Ambiente local (ESP-18): segredo nunca versionado, exemplo sim.
+.env
+.env.*
+!.env.example

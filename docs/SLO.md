@@ -18,3 +18,7 @@ não tem superfície. Gatilho nomeado: se os dados passarem a ser
 servidos por API própria a quem consulta, entram sonda externa de
 sintoma, métrica interna de causa e regra de chamado antes da
 estreia dessa API.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Chamar somente se o dado publicado estiver errado ou vencido a ponto de induzir decisao de DAS, com correcao executavel agora (regerar o conjunto, retirar a pagina ou publicar a fonte certa) e efeito visivel para quem consulta. Falha de coleta sem publicacao, diferenca de captura e aviso de frescor dentro do prazo ficam registrados para a proxima passada.

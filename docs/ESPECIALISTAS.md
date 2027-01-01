@@ -119,3 +119,15 @@ passada olhou cada prática contra esse material.
 | ESP-12 Defensiva/AppSec | PASSA | padrão PW.5.1 escrito para o Python de dados em docs/CODIFICACAO-SEGURA.md e cobrado pelo Ruff |
 | ESP-13 Privacidade/LGPD | N/A | tabela oficial pública e parâmetro agregado; controlador e operador não existem aqui |
 | ESP-14 QA | PASSA | MC/DC sobre acerto_caixa: receita, a receber e as duas bordas da alíquota, cada recusa isolada em teste |
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Paginas de dados sem imagem de conteudo; graficos sao desenho na pagina, favicon SVG e PNG somente em baseline visual. Busca executada, nada para srcset ou sizes. |
+| ESP-16 titulo da pagina | PASSA | Quatro paginas com titulos proprios e descritivos: indice, fontes, metodologia e relatorio. Nenhum dado de empresa aparece neles. |
+| ESP-17 excecao nao ignorada | PASSA | Unica captura vazia era o arquivo ilegivel do check-links, agora justificada no lugar; demais capturas ja tratavam ou registravam. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com ferramentas de QA, ESP14_ROOT, viewports e BASE_URL do k6, sem valor real; .gitignore ganhou protecao de .env. |
+| ESP-19 dependency review | PASSA | Workflow conferido: pull_request apenas, severidade alta reprova, action fixada por SHA completo. |
+| ESP-20 alerta acionavel | PASSA | Criterio proprio sobre dado vencido ou errado no docs/SLO.md. |
+| ESP-21 esquema de modelo | N/A | Notebook e pipeline de estatistica descritiva sobre dado aberto versionado, com validacao propria dos arquivos; busca sem treino, inferencia ou biblioteca de modelo. Sem modelo, nao ha esquema de treino ou servico. |
